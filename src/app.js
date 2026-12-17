@@ -140,13 +140,13 @@ async function morph(btn, ms = 900) {
 }
 function unmorph(btn) { btn.classList.remove('is-loading', 'is-done'); btn.style.width = ''; btn.innerHTML = btn.dataset.label || btn.innerHTML; btn.disabled = false; }
 
-function pixels() {
+function pixels(loading) {
   const on = new Set(['1,3', '2,4', '3,5', '4,4', '5,3', '6,2', '7,1']); let h = '';
   for (let r = 0; r < 7; r++) for (let c = 0; c < 9; c++) {
     const d = Math.hypot(c - 4, r - 3);
     h += `<i class="${on.has(c + ',' + r) ? 'on' : 'bg'}" style="--d:${Math.round(d * 75)}ms;--o:${Math.max(.05, .28 - d * .05).toFixed(2)}"></i>`;
   }
-  return `<div class="pixels" aria-hidden="true">${h}</div>`;
+  return `<div class="pixels${loading ? ' loading' : ''}" aria-hidden="true">${h}</div>`;
 }
 function lagosLeft() {
   const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
@@ -341,7 +341,7 @@ VIEWS.quote = {
 };
 
 /* ---------- recipient ---------- */
-const rpHtml = () => { const R = S.rec, ok = R.id && R.name && R.qr === 'ok'; return `<div class="rc-top">${ALI}<b>Alipay</b><span class="rc-st ${ok ? 'ok' : ''}">${ok ? 'Ready to send' : R.qr === 'scanning' ? 'Reading QR…' : 'Waiting for details'}</span></div><div class="rc-name">${R.name ? esc(R.name) : 'Recipient name'}</div><div class="rc-id">${R.id ? esc(maskId(R.id)) : 'Alipay account'}</div><div class="rc-av">${R.name ? esc(R.name.trim()[0].toUpperCase()) : ICON.user}</div>`; };
+const rpHtml = () => { const R = S.rec, ok = R.id && R.name && R.qr === 'ok', pf = S.pref && PREFS.find(p => p[0] === S.pref); return `<span class="rc-q" aria-hidden="true">${ICON.logo}</span><div class="rc-top">${ALI}<b>Alipay</b><span class="rc-st ${ok ? 'ok' : ''}">${ok ? 'Ready to send' : R.qr === 'scanning' ? 'Reading QR…' : 'Waiting for details'}</span></div><div class="rc-name">${R.name ? esc(R.name) : 'Recipient name'}</div><div class="rc-id">${R.id ? esc(maskId(R.id)) : 'Alipay account'}</div>${pf ? `<div class="rc-pref">${pf[1]}<span>${pf[0]}</span></div>` : ''}<div class="rc-av">${R.name ? esc(R.name.trim()[0].toUpperCase()) : ICON.user}</div>`; };
 const QRSVG = "<svg viewBox=\"0 0 21 21\" aria-hidden=\"true\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M9 0h1v1h-1zM12 0h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM10 6h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM1 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM0 0h7v7h-7zM1 1v5h5v-5zM14 0h7v7h-7zM15 1v5h5v-5zM0 14h7v7h-7zM1 15v5h5v-5zM2 2h3v3h-3zM16 2h3v3h-3zM2 16h3v3h-3z\"/></svg>";
 const PREFS = [['Alipay', ALI], ['WeChat Pay', "<svg class=\"brand-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"6.5\" fill=\"#07c160\"/><ellipse cx=\"10\" cy=\"10.4\" rx=\"5.4\" ry=\"4.5\" fill=\"#fff\"/><ellipse cx=\"15.3\" cy=\"14.3\" rx=\"4.6\" ry=\"3.8\" fill=\"#fff\" stroke=\"#07c160\" stroke-width=\"1.1\"/><circle cx=\"8.3\" cy=\"9.4\" r=\".8\" fill=\"#07c160\"/><circle cx=\"11.7\" cy=\"9.4\" r=\".8\" fill=\"#07c160\"/></svg>"], ['Bank transfer', "<svg class=\"brand-ico bank\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"6.5\" fill=\"#0d1330\"/><path d=\"M12 5.5l7 3.2v1.3H5V8.7zM6.8 11h1.6v5H6.8zm4.2 0h2v5h-2zm4.6 0h1.6v5h-1.6zM5.5 17h13v1.6h-13z\" fill=\"#fff\"/></svg>"], ['Other', "<svg class=\"brand-ico other\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"6.5\" fill=\"#e3e8f6\"/><circle cx=\"7.5\" cy=\"12\" r=\"1.6\" fill=\"#0d1330\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" fill=\"#0d1330\"/><circle cx=\"16.5\" cy=\"12\" r=\"1.6\" fill=\"#0d1330\"/></svg>"]];
 const CAM = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.4"/></svg>';
@@ -366,8 +366,8 @@ VIEWS.recipient = {
       <div class="input fl" id="i-aid">${ICON.user}<div><label for="aid">Alipay account</label><input id="aid" value="${esc(R.id)}" placeholder="Phone or email" autocomplete="off"></div><span class="vtick">${ICON.check}</span></div>
       <div class="input fl" id="i-aname">${ICON.user}<div><label for="aname">Full name</label><input id="aname" value="${esc(R.name)}" placeholder="As shown on Alipay" autocomplete="off"></div><span class="vtick">${ICON.check}</span></div>
     </div>
-    <div class="prefs"><p class="pq">How would you prefer to receive CNY in future? <em>(optional)</em></p><div class="pchips">${PREFS.map(([n, ic]) => `<button type="button" class="pchip ${S.pref === n ? 'on' : ''}" data-pref="${n}">${ic}<span>${n}</span></button>`).join('')}</div><p class="fine">This helps us plan. It won’t change this order: your CNY is sent via Alipay. <button type="button" class="link" id="pskip">Skip</button></p></div>
-    <p class="fine">Sample only: any picture is accepted. Live, the QR is read here, before anyone pays.</p>
+    <div class="prefs"><p class="pq">Payment method <em>(optional)</em></p><div class="pchips">${PREFS.map(([n, ic]) => `<button type="button" class="pchip ${S.pref === n ? 'on' : ''}" data-pref="${n}">${ic}<span>${n}</span></button>`).join('')}</div><p class="fine">Doesn’t change this order. <button type="button" class="link" id="pskip">Skip</button></p></div>
+    <p class="fine">Sample: any picture is accepted.</p>
     <button class="btn primary block" id="next" disabled><span>Continue to review</span>${ICON.right}</button><p class="reason" id="reason"></p>`;
   },
   bind(r) {
@@ -400,8 +400,8 @@ VIEWS.recipient = {
     ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
     ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
     drop.addEventListener('drop', e => takeFile(e.dataTransfer.files[0]));
-    $$('[data-pref]', r).forEach(b => b.addEventListener('click', () => { S.pref = S.pref === b.dataset.pref ? '' : b.dataset.pref; $$('[data-pref]', r).forEach(x => x.classList.toggle('on', x.dataset.pref === S.pref)); }));
-    $('#pskip', r).addEventListener('click', () => { S.pref = ''; $$('[data-pref]', r).forEach(x => x.classList.remove('on')); toast('No problem, skipped'); });
+    $$('[data-pref]', r).forEach(b => b.addEventListener('click', () => { S.pref = S.pref === b.dataset.pref ? '' : b.dataset.pref; $$('[data-pref]', r).forEach(x => x.classList.toggle('on', x.dataset.pref === S.pref)); refresh(true); }));
+    $('#pskip', r).addEventListener('click', () => { S.pref = ''; $$('[data-pref]', r).forEach(x => x.classList.remove('on')); refresh(true); toast('Skipped'); });
     next.addEventListener('click', async () => { if (busy) return; await morph(next, 650); go('review'); });
     refresh();
   },
@@ -429,12 +429,14 @@ VIEWS.review = {
     const q = quoteFor(S.cny), R = S.rec, first = (R.name.trim().split(/\s+/)[0]) || 'They', slide = S.skin === 'orbit';
     return `${stepper(3)}<h1>Review and lock your rate</h1>
     <p class="sub">Yuan transfers can’t be reversed. Check everything once more.</p>
-    <div class="sum"><div class="sum-head"><div class="rp-av on">${esc((R.name.trim()[0] || '?').toUpperCase())}</div><div class="rp-t"><b>${esc(R.name)}</b><span>${esc(maskId(R.id))}</span></div>${aliChip('ok')}</div>
-      <dl class="rows flush"><div><dt>${esc(first)} receives</dt><dd class="strong">${fmtC(S.cny)}</dd></div><div><dt>Rate</dt><dd>1 CNY = ${fmtN(RATE)}</dd></div><div><dt>Fee</dt><dd>${fmtN(q.fee)}</dd></div><div class="total"><dt>You pay</dt><dd>${fmtN(q.total)}</dd></div></dl></div>
+    <div class="sum2"><div class="s2-who"><div class="rp-av on">${esc((R.name.trim()[0] || '?').toUpperCase())}</div><div class="rp-t"><b>${esc(R.name)}</b><span>${esc(maskId(R.id))}</span></div>${aliChip('ok')}</div>
+      <div class="s2-amt"><small>${esc(first)} receives</small><b>${fmtC(S.cny)}</b></div>
+      <div class="s2-line"><span>Rate</span><span>1 CNY = ${fmtN(RATE)}</span></div><div class="s2-line"><span>Fee</span><span>${fmtN(q.fee)}</span></div>
+      <div class="s2-total"><span>You pay</span><b>${fmtN(q.total)}</b></div></div>
     <div class="field"><label for="reid">Re-enter the Alipay account ID</label><div class="input" id="reinp">${ICON.lock}<input id="reid" value="${esc(S.re)}" autocomplete="off" placeholder="Type it again to confirm"><span class="vtick">${ICON.check}</span></div><small class="err" id="reerr" hidden>This doesn’t match the ID you entered. Check both and try again.</small></div>
-    <label class="check" id="att"><input type="checkbox" id="attest" ${S.attest ? 'checked' : ''}><span class="box">${ICON.check}</span><span>I confirm this Alipay account belongs to me or my named supplier, and that the name and ID above are correct. I understand money sent to the wrong account usually can’t be recovered.</span></label>
-    ${slide ? `<div class="slide disabled" id="slide"><div class="slide-fill"></div><span class="slide-t">Slide to lock your rate</span><button class="slide-h" id="handle" aria-label="Lock rate and get payment details">${ICON.right}</button></div>`
-      : `<button class="btn primary block" id="lock" disabled><span>${ICON.lock} Lock rate and get payment details</span></button>`}
+    <label class="check" id="att"><input type="checkbox" id="attest" ${S.attest ? 'checked' : ''}><span class="box">${ICON.check}</span><span>I confirm these details are correct. Money sent to a wrong account usually can’t be recovered.</span></label>
+    ${slide ? `<div class="slide disabled" id="slide"><div class="slide-fill"></div><span class="slide-t">Slide to lock your rate</span><button class="slide-h" id="handle" aria-label="Lock rate">${ICON.right}</button></div>`
+      : `<button class="btn primary block noicon" id="lock" disabled><span>Lock rate</span></button>`}
     <p class="reason" id="reason">You’ll have 15 minutes to pay. The rate is held until then.</p>
     <button class="btn ghost block" id="startover">Start over</button>`;
   },
@@ -466,15 +468,15 @@ VIEWS.review = {
 const skeleton = `<div class="sk-wrap" aria-busy="true"><div class="sk" style="height:78px"></div><div class="sk" style="height:240px"></div><div class="sk" style="height:52px"></div><p class="reason">Creating a one-time account for this order…</p></div>`;
 function payBody(o) {
   const rows = [['Bank', 'Sample Bank', 'Sample Bank'], ['Account number', '0123 456 789', '0123456789'], ['Amount', fmtN(o.total), o.total.toFixed(2)], ['Reference', o.ref, o.ref]];
-  return `<div class="timer"><svg viewBox="0 0 72 72" class="ring" aria-hidden="true"><circle class="trk" cx="36" cy="36" r="30"/><circle class="arc" id="arc" cx="36" cy="36" r="30"/></svg><div><small>Time left to pay</small><b id="clock">15:00</b></div><span class="chip ok">Rate held</span></div>
+  return `<div class="timer"><div class="clockwrap"><svg viewBox="0 0 72 72" class="ring" aria-hidden="true"><circle class="trk" cx="36" cy="36" r="30"/><circle class="arc" id="arc" cx="36" cy="36" r="30"/></svg><span class="sweep"><i></i></span></div><div><small>Time left to pay</small><b id="clock">15:00</b></div><span class="chip ok">Rate held</span></div>
     <div class="copylist">${rows.map(([l, v, c], i) => `<div class="copyrow" style="--i:${i}"><div><small>${l}</small><b>${v}</b></div><button class="copybtn" data-copy="${c}" aria-label="Copy ${l}">${ICON.copy}<span>Copy</span></button></div>`).join('')}</div>
-    <div class="note warn">${ICON.warn}<p>Send exactly <b>${fmtN(o.total)}</b>. A different amount won’t match automatically and will need manual review.</p></div>
-    <div class="note soft">${ICON.info}<p>Sending ${fmtC(o.cny)} to ${esc(o.rec.name)}, Alipay ${esc(o.rec.id)}. This account expires when the timer ends.</p></div>
+    
+    <div class="note soft">${ICON.info}<p>Sending ${fmtC(o.cny)} to ${esc(o.rec.name)} on Alipay. This account expires when the timer ends.</p></div>
     <button class="btn primary block" id="sent"><span>I’ve sent the payment</span></button>
     <button class="btn ghost block" data-go="history">I’ll pay later</button>`;
 }
 VIEWS.pay = {
-  html() { const o = S.order; return `${stepper(4)}<h1>Pay ${o ? fmtN(o.total) : ''}</h1><p class="sub">Transfer the exact amount from your own bank app, in one transfer. This account works once.</p><div id="pay-body">${skeleton}</div>`; },
+  html() { const o = S.order; return `${stepper(4)}<h1>Transfer the exact amount</h1><p class="payamt">${o ? fmtN(o.total) : ''}</p><p class="sub">One transfer, from your own bank app.</p><div id="pay-body">${skeleton}</div>`; },
   bind(r) {
     animStepper(r, 4);
     const o = S.order; if (!o) { go('quote'); return; }
@@ -499,7 +501,7 @@ VIEWS.pay = {
 /* ---------- status ---------- */
 function startSettle(o) {
   S.timers.push(setTimeout(() => { o.stage = 'sending'; refreshOrder(o); toast('Payment matched · ' + fmtN(o.total)); }, 4200));
-  S.timers.push(setTimeout(() => { o.stage = 'delivered'; refreshOrder(o); toast(fmtC(o.cny) + ' delivered to ' + o.rec.name); }, 10500));
+  S.timers.push(setTimeout(() => { o.stage = 'delivered'; refreshOrder(o); toast(fmtC(o.cny) + ' delivered to Alipay'); }, 10500));
 }
 function refreshOrder(o) {
   if (S.view === 'status' && S.focus === o) { paintStatus($('[data-view="status"]')); updateSide(); }
@@ -508,17 +510,17 @@ function refreshOrder(o) {
 const STEPS = o => [
   ['Your transfer', { awaiting: `Waiting for ${fmtN(o.total)}`, checking: 'Looking for your transfer…', sending: `${fmtN(o.total)} received`, delivered: `${fmtN(o.total)} received`, expired: 'Nothing was received' }[o.stage]],
   ['Payment matched', { awaiting: 'We match it automatically', checking: 'Matching to this order', sending: 'Matched to this order', delivered: 'Matched to this order', expired: '—' }[o.stage]],
-  [`Sending ${fmtC(o.cny)} to Alipay`, { awaiting: 'Starts once payment is matched', checking: 'Starts once payment is matched', sending: `Our team is sending to ${o.rec.name}`, delivered: `Sent to ${o.rec.name}`, expired: '—' }[o.stage]],
+  [`Sending ${fmtC(o.cny)} to Alipay`, { awaiting: 'Starts once payment is matched', checking: 'Starts once payment is matched', sending: `Our team is sending to Alipay`, delivered: 'Sent to Alipay', expired: '—' }[o.stage]],
   ['Delivered', { delivered: 'Your receipt is ready', expired: '—' }[o.stage] || 'You’ll get a receipt when it’s done'],
 ];
 const DONE = { awaiting: 0, checking: 0, sending: 2, delivered: 4, expired: 0 }, ACTIVE = { awaiting: 0, checking: 0, sending: 2, delivered: -1, expired: -1 };
 function paintStatus(r) {
   const o = S.focus; if (!r || !o) return;
   const [kind, label] = chipFor(o.stage), chip = $('#st-chip', r);
-  const txt = { awaiting: [`Pay ${fmtN(o.total)}`, 'Your rate is held until the timer ends.'], checking: ['Looking for your payment', 'This usually takes a moment.'], sending: [`Sending ${fmtC(o.cny)}`, `Our team is sending the yuan to ${o.rec.name}.`], delivered: [`${fmtC(o.cny)} delivered`, `Sent to ${o.rec.name}’s Alipay.`], expired: ['This quote expired', 'No payment was matched to this order.'] }[o.stage];
+  const txt = { awaiting: [`Pay ${fmtN(o.total)}`, 'Your rate is held until the timer ends.'], checking: ['Looking for your payment', 'This usually takes a moment.'], sending: [`Sending ${fmtC(o.cny)}`, 'Our team is sending the yuan to Alipay.'], delivered: [`${fmtC(o.cny)} delivered`, 'Sent to Alipay.'], expired: ['This quote expired', 'No payment was matched to this order.'] }[o.stage];
   chip.className = 'chip ' + kind; chip.textContent = label; $('#st-h', r).textContent = txt[0]; $('#st-sub', r).textContent = txt[1];
   if (o.stage === 'delivered' && !o.burst) { o.burst = true; gl3d().burst(); }
-  $('#st-ico', r).innerHTML = o.stage === 'delivered' ? pixels() : o.stage === 'expired' ? `<div class="big-ico warn">${ICON.clock}</div>` : `<div class="big-ico"><span class="spin dark"></span></div>`;
+  $('#st-ico', r).innerHTML = o.stage === 'delivered' ? pixels() : o.stage === 'expired' ? `<div class="big-ico warn">${ICON.clock}</div>` : pixels(true);
   STEPS(o).forEach(([t, s], i) => {
     const li = $$('.tl li', r)[i], done = i < DONE[o.stage], act = i === ACTIVE[o.stage] || (o.stage === 'awaiting' && i === 0);
     li.className = done ? 'done' : act ? 'act' : '';
@@ -795,7 +797,7 @@ addEventListener('resize',fitBand); new MutationObserver(fitBand).observe(docume
 /* every primary button carries the same trailing icon chip, so none looks unbalanced */
 function balanceButtons() {
   document.querySelectorAll('.btn.primary').forEach(b => {
-    if (b.classList.contains('is-loading') || b.classList.contains('is-done')) return;
+    if (b.classList.contains('is-loading') || b.classList.contains('is-done') || b.classList.contains('noicon')) return;
     if (![...b.children].some(c => c.tagName.toLowerCase() === 'svg')) b.insertAdjacentHTML('beforeend', ICON.right);
   });
 }

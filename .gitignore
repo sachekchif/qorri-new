@@ -2,3 +2,4 @@ node_modules
 dist
 patch-stage.cjs
 .claude
+patch-v14.cjs

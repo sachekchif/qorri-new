@@ -1023,3 +1023,56 @@ html[data-skin=stage] #next > svg:last-child{background:#fff!important;color:#1d
   html[data-skin=desk] .topbar nav .navbtn[aria-current]{background:#2f62f4!important;color:#fff!important}
   .topbar nav .navbtn[aria-current]::after{content:'';position:absolute;left:50%;bottom:3px;width:16px;height:3px;border-radius:3px;background:currentColor;transform:translateX(-50%)}
 }
+
+/* ===== v14 ===== */
+/* invite tag: the envelope stays inside the tag, no animation */
+.tag i.m3,.tag:hover i.m3{position:static!important;transform:none!important;animation:none!important;margin:0 2px 0 -2px!important;display:inline-flex;align-items:center;flex:none}
+.tag svg.mail3d{width:24px!important;height:19px!important;filter:none!important}
+.tag.sm svg.mail3d{width:22px!important;height:17px!important}
+/* lighter blue shadow on every button, green tick on every success */
+.btn.primary,html[data-skin=orbit] .btn.primary,html[data-skin=stage] .btn.primary,.desk .btn.primary,html[data-skin=desk] .btn.primary,html[data-skin=orbit] #next,html[data-skin=stage] #next,html[data-skin=desk] #next{box-shadow:0 5px 12px -7px rgba(29,79,240,.38)!important}
+.btn.is-done,.btn.primary.is-done,html[data-skin] #next.is-done{background:var(--ok)!important;box-shadow:none!important}
+/* recipient card: Q logo watermark and chosen payment method */
+.rcard::after{display:none}
+.rc-q{position:absolute;right:-18px;bottom:-34px;width:170px;height:170px;color:rgba(255,255,255,.14);pointer-events:none;transform:rotate(-8deg)}
+.rc-q svg{width:100%;height:100%}.rc-q svg *{stroke-width:2.6}
+.rc-pref{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:5px 11px 5px 6px;border-radius:99px;background:rgba(255,255,255,.18);font-size:12.5px;font-weight:600;animation:pop2 .35s}
+.rc-pref .brand-ico{width:20px;height:20px;border-radius:6px}
+.prefs .pq{font-weight:700}
+/* stage: input text starts on the left */
+html[data-skin=stage] .input input,html[data-skin=stage] .input.fl input,html[data-skin=stage] .input.fl label{text-align:left}
+html[data-skin=stage] .prefs{text-align:center}
+/* review card */
+.sum2{margin-top:16px;padding:18px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:0 14px 32px -24px rgba(30,40,110,.35)}
+.s2-who{display:flex;align-items:center;gap:12px}.s2-who .rp-t{display:flex;flex-direction:column;min-width:0;flex:1}.s2-who .rp-t b{font-size:15px}.s2-who .rp-t span{font-size:12.5px;color:var(--muted)}
+.s2-amt{text-align:center;padding:20px 0 16px}.s2-amt small{display:block;color:var(--muted);font-size:13px}.s2-amt b{font:700 40px var(--head);letter-spacing:-.02em;color:var(--accent)}
+.s2-line{display:flex;justify-content:space-between;padding:7px 0;font-size:14px;color:var(--muted)}.s2-line span:last-child{color:var(--ink);font-weight:500}
+.s2-total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:13px 16px;border-radius:16px;background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.s2-total span{font-weight:600}.s2-total b{font:700 20px var(--num)}
+html[data-skin=stage] .sum2{background:none;border:0;box-shadow:none;padding:6px 0}
+html[data-skin=stage] .s2-who{justify-content:center;flex-direction:column;text-align:center}html[data-skin=stage] .s2-who .rp-t{flex:none;align-items:center}
+/* pay: payment amount and a real countdown */
+.payamt{font:700 38px var(--num);letter-spacing:-.02em;margin:4px 0 2px;color:var(--accent)}
+html[data-skin=stage] .payamt{text-align:center}
+.clockwrap{position:relative;width:64px;height:64px;flex:none}.clockwrap .ring{width:64px;height:64px}
+.sweep{position:absolute;inset:0;animation:sweep 60s linear infinite}.sweep i{position:absolute;left:50%;top:-1px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.timer .ring .arc{stroke-width:5}
+/* sending: pixel loading wave, same pixels as the delivered tick */
+.pixels.loading i{opacity:.25;transform:scale(1);animation:pxwave 1.3s ease-in-out infinite;animation-delay:var(--d)}
+.pixels.loading i.on{background:var(--accent)}.pixels.loading i.bg{background:color-mix(in srgb,var(--accent) 35%,transparent)}
+@keyframes pxwave{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+/* stage: delivered / status header centred */
+html[data-skin=stage] .st-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+html[data-skin=stage] .st-top h1,html[data-skin=stage] .st-top .sub,html[data-skin=stage] .eyebrow{text-align:center}
+html[data-skin=stage] .st-ico{display:flex;justify-content:center}
+@media (max-width:640px){
+  html[data-skin=desk] .ratebar{display:none!important}
+  html[data-skin=desk] .limit-pill{margin:0 auto 14px!important;display:flex;width:fit-content}
+  html[data-skin=orbit] .knob{display:grid!important;place-items:center}
+  html[data-skin=orbit] .knob svg{width:20px!important;height:20px!important;margin:0!important;display:block}
+  html[data-skin=orbit] #next{box-shadow:0 5px 12px -7px rgba(29,79,240,.38)!important}
+  html[data-skin=stage] .prefs,html[data-skin=stage] .pchips{text-align:center;justify-content:center}
+}
+.tag,.tag.sm,html[data-skin] .tag{padding:7px 14px 7px 9px!important;gap:7px!important}
+html[data-skin] .ring .arc{stroke:#1d4ff0!important}html[data-skin] .ring .arc.low{stroke:var(--bad)!important}html[data-skin] .ring .trk{stroke:rgba(29,79,240,.14)}

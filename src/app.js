@@ -295,7 +295,7 @@ VIEWS.quote = {
     return `${stepper(1)}
     <div class="ratebar"><div class="seg"><span class="lbl on">Live rate</span><button class="sw" type="button" id="sw" aria-label="Switch between live and held rate"><i></i></button><span class="lbl">Held 15 min</span></div><button class="refresh" id="upd" type="button" aria-label="Update the rate"><small>Update</small>${ICON.refresh}</button></div>
     <h1>How much should they receive?</h1>
-    <button class="limit-pill" data-go="limits"><span class="tico">${TIER_ICO[S.tier]}</span><span>${t.name} · ${t.text}</span>${ICON.right}</button>
+    <button class="limit-pill" data-go="limits"><span class="tico">${TIER_ICO[S.tier]}</span><span>${t.name} · ${t.day === Infinity ? 'No limit' : fmtC(t.day) + ' a day'}</span>${ICON.right}</button>
     <div class="pair">
       <div class="acard"><label for="cny">They receive <em>${ALI} to Alipay</em></label><div class="arow"><span class="sym">¥</span><input id="cny" inputmode="decimal" autocomplete="off" value="${S.cny}" aria-describedby="limit-note"><span class="cur-pill">${flag('cn')}<b>CNY</b><small>Chinese yuan</small></span></div><div class="mm"><span>Min ¥1 <i class="dn">▾</i> · Max ${TIERS[S.tier].day === Infinity ? 'No limit' : fmtC(TIERS[S.tier].day)} <i class="up">▴</i></span><b id="usdc">$${nf.format((S.cny || 0) * .138)}</b></div></div>
       <div class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V5M3.5 8.5 7 5l3.5 3.5M17 4v15M13.5 15.5 17 19l3.5-3.5"/></svg></div>
@@ -336,6 +336,9 @@ VIEWS.quote = {
     $('#upd', r).addEventListener('click', e => { const b = e.currentTarget; b.classList.remove('turning'); void b.offsetWidth; b.classList.add('turning'); gl3d().pulse(.7); toast('Rate refreshed · 1 CNY = ' + fmtN(RATE)); });
     inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !next.disabled) next.click(); });
     next.addEventListener('click', async () => { if (busy) return; await morph(next, 650); go('recipient'); });
+    const mctx = document.createElement('canvas').getContext('2d');
+    const fitW = el => { const cs = getComputedStyle(el); mctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; el.style.setProperty('--w', Math.ceil(mctx.measureText(el.value || '0').width) + 3 + 'px'); };
+    (function loop() { if (!inp.isConnected) return; fitW(inp); fitW(ngn); requestAnimationFrame(loop); })();
     check();
   },
 };
@@ -551,10 +554,10 @@ VIEWS.status = {
 };
 
 /* ---------- history ---------- */
-const histRows = () => S.hist.map(o => { const [k, l] = chipFor(o.stage); return `<li><button class="hrow" data-ref="${o.ref}"><div class="hl"><span class="chip ${k}">${l}</span><small>${esc(o.date)}</small></div><div class="hm"><b>${esc(o.rec.name)}</b><small>${esc(o.ref)} · Alipay ${esc(o.rec.id)}</small></div><div class="hr"><b>${fmtC(o.cny)}</b><small>${fmtN(o.total)}</small></div>${ICON.right}</button></li>`; }).join('');
+const histRows = () => S.hist.map(o => { const [k, l] = chipFor(o.stage); return `<li><button class="hxrow" data-ref="${o.ref}"><span class="hx-ic">${ALI}</span><span class="hx-m"><b>${esc(o.rec.name)}</b><small>${esc(o.date)}</small></span><span class="hx-r"><b>${fmtC(o.cny)}</b><em class="st ${k}"><i></i>${l}</em></span></button></li>`; }).join('');
 VIEWS.history = {
   html: () => `<p class="eyebrow">Your account</p><div class="head-row"><h1>Transfers</h1><button class="btn primary sm" data-go="quote"><span>New transfer</span></button></div>
-    <p class="sub">Every quote, payment and payout in one place.</p><ul class="hist" id="hist">${histRows()}</ul>`,
+    <ul class="hist" id="hist">${histRows()}</ul>`,
   bind(r) {
     $('#hist', r).addEventListener('click', e => {
       const b = e.target.closest('[data-ref]'); if (!b) return; const o = S.hist.find(x => x.ref === b.dataset.ref); const [k, l] = chipFor(o.stage);
@@ -574,13 +577,14 @@ function limHtml() {
   const rungs = TIERS.map((x, i) => {
     const cur = i === S.tier, done = i < S.tier, inReview = S.review === i, next = i === S.tier + 1 && !inReview;
     const cls = cur ? 'current' : done ? 'done' : inReview ? 'review' : next ? 'next' : 'locked';
-    const eq = x.day === Infinity ? 'Send what you need' : `≈ ${fmtN(x.day * RATE)} a day`;
-    const tag = cur ? '<span class="chip ok">You are here</span>' : inReview ? '<span class="chip info">In review</span>' : '';
+    const big = x.day === Infinity ? 'No limit' : fmtC(x.day);
+    const eq = x.day === Infinity ? 'Send what you need' : `≈ ${fmtN(x.day * RATE)} ${i === 0 ? 'per order and per day' : 'per day'}`;
+    const tag = cur ? '<span class="chip ok">You</span>' : inReview ? '<span class="chip info">In review</span>' : '';
     let more = '';
     if (next) more = `<div class="rmore"><p class="need"><b>${x.how}</b>${x.time ? ' · ' + x.time : ''}</p><button class="btn primary sm" data-act="${i === 1 ? 'bvn' : 'id'}" data-t="${i}"><span>${i === 1 ? 'Verify BVN' : 'Upload ID'}</span>${ICON.right}</button></div>`;
     if (inReview) more = `<div class="rmore"><p class="need"><b>Reviewed within 12 hours</b></p><p class="muted">We’ll email you, and the result shows here. Your limit stays the same until then.</p><button class="link" data-act="approve">Sample only: approve this review now</button></div>`;
     if (cls === 'locked') more = `<p class="muted rlock">Available after ${TIERS[i - 1].name}</p>`;
-    return `<li class="rung ${cls}" style="--i:${i}"><span class="node">${TIER_ICO[i]}${done ? `<i class="nchk">${ICON.check}</i>` : ''}</span><div class="rbody"><div class="rhead"><b>${x.name}</b><span class="lim">${x.text}</span>${tag}</div><small class="eq">${eq}</small>${more}</div></li>`;
+    return `<li class="rung ${cls}" style="--i:${i}"><span class="node">${TIER_ICO[i]}${done ? `<i class="nchk">${ICON.check}</i>` : ''}</span><div class="rbody"><div class="rhead"><small class="tn">${x.name}</small>${tag}</div><b class="tbig">${big}</b><small class="eq">${eq}</small>${more}</div></li>`;
   }).join('');
   return `<div class="hero-lim"><small>You can send up to</small><b class="hl">${t.day === Infinity ? 'No limit' : fmtC(t.day)}</b><span class="per">${S.tier === 0 ? 'per order and per day' : t.day === Infinity ? '' : 'per day'}${t.day === Infinity ? '' : ' · ≈ ' + fmtN(t.day * RATE)}</span></div>
   ${t.day === Infinity ? '' : `<div class="meter"><div class="meter-top"><span>Used today</span><b>${fmtC(used)} of ${fmtC(t.day)}</b></div><div class="bar"><i data-pct="${pct}" style="width:${prevUsedPct}%"></i></div><small>Resets at midnight, Lagos time · in ${lagosLeft()}</small></div>`}
@@ -685,12 +689,18 @@ VIEWS.limits = {
 const msgsHtml = () => S.support.length ? S.support.map(m => `<li class="msg"><div><b>${esc(m.subject)}</b><small>${esc(m.time)} · Delivered</small></div><p>${esc(m.body)}</p><span class="chip">We’ll reply by email</span></li>`).join('') : `<li class="empty">${ICON.info}<b>No messages yet</b><small>When you contact us, the conversation appears here.</small></li>`;
 VIEWS.support = {
   html: () => `<p class="eyebrow">Help and support</p><h1>Contact support</h1>
-    <div class="bubbles" aria-hidden="true"><i></i><i></i></div>
-    <p class="sub"><b>A human reads every message.</b> Tell us what happened and include your order number if it helps. Replies come by email.</p>
+    <p class="sub"><b>A human reads every message.</b> Include your order number if you have one.</p>
+    <div class="sup-info"><div><small>Reply time</small><b>Within 12 hours</b></div><div><small>Open</small><b>Mon–Sat, Lagos time</b></div><div><small>We reply by</small><b>Email</b></div></div>
     <form id="sf" novalidate><div class="field"><label for="ssub">Subject</label><div class="input"><input id="ssub" autocomplete="off"></div></div>
     <div class="field"><label for="sbody">How can we help?</label><div class="input area"><textarea id="sbody" rows="4"></textarea></div></div>
     <button class="btn primary block" id="ssend" type="submit" disabled><span>Send message</span></button></form>
-    <h3 class="gap">Your messages</h3><ul class="msgs" id="msgs">${msgsHtml()}</ul>`,
+    <h3 class="gap">Your messages</h3><ul class="msgs" id="msgs">${msgsHtml()}</ul>
+    <h3 class="gap">Quick answers</h3><div class="faq">${[
+      ['How long is my rate held?', 'For 15 minutes once you lock it. Pay inside that time.'],
+      ['How do I raise my limit?', 'Open Limits. Verify your BVN, then upload an ID, then add proof of address.'],
+      ['When does my daily limit reset?', 'At midnight, Lagos time.'],
+      ['I sent to the wrong account.', 'Message us now with your order number. Money sent to a wrong account usually can’t be recovered.'],
+    ].map(([q, a]) => `<details><summary>${q}${ICON.right}</summary><p>${a}</p></details>`).join('')}</div>`,
   bind(r) {
     const a = $('#ssub', r), b = $('#sbody', r), s = $('#ssend', r);
     const upd = () => s.disabled = !(a.value.trim() && b.value.trim());
@@ -802,3 +812,34 @@ function balanceButtons() {
   });
 }
 new MutationObserver(balanceButtons).observe(document.getElementById('app'), { childList: true, subtree: true }); balanceButtons();
+
+/* "fill this first": Continue/Lock pressed while something is missing -> scroll to it and say so */
+function nudge() {
+  const v = S.view; let el = null, msg = '';
+  if (v === 'quote') { if ($('#limit-note .note')) { el = $('#limit-note'); } else { el = $('#cny'); msg = 'Please enter an amount first.'; } }
+  else if (v === 'recipient') {
+    const R = S.rec;
+    if (R.qr === 'scanning') { el = $('#drop'); msg = 'Reading the QR. One moment.'; }
+    else if (R.qr !== 'ok') { el = $('#drop'); msg = 'Please add their QR code first.'; }
+    else if (!validId(R.id)) { el = $('#i-aid'); msg = 'Please fill in the Alipay account first.'; }
+    else { el = $('#i-aname'); msg = 'Please add their full name first.'; }
+  } else if (v === 'review') {
+    if (S.re.trim() === '' || S.re.trim() !== S.rec.id) { el = $('#reinp'); msg = 'Please re-enter the account ID first.'; }
+    else { el = $('#att'); msg = 'Please tick this first.'; }
+  }
+  if (!el) return;
+  document.querySelectorAll('.nudge').forEach(n => n.remove());
+  const host = el.closest('.two') || el.closest('.field') || el.closest('.acard') || el;
+  let p = null;
+  if (msg) { p = document.createElement('p'); p.className = 'nudge'; p.setAttribute('role', 'alert'); p.textContent = msg; host.insertAdjacentElement('afterend', p); }
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const inp = el.matches('input') ? el : el.querySelector('input:not([type=checkbox])'); if (inp) setTimeout(() => inp.focus({ preventScroll: true }), 350);
+  el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+  const off = () => { if (p) p.remove(); el.classList.remove('shake'); };
+  setTimeout(off, 5000); host.addEventListener('input', off, { once: true }); host.addEventListener('change', off, { once: true });
+}
+document.addEventListener('click', e => {
+  const b = [...document.querySelectorAll('.btn.primary:disabled:not(.is-loading):not(.is-done)')].find(x => { const r = x.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
+  if (b && (b.id === 'next' || b.id === 'lock')) nudge();
+}, true);
+document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#handle') && $('#slide.disabled')) nudge(); }, true);

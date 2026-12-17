@@ -1091,3 +1091,68 @@ html[data-skin] .ring .arc{stroke:#1d4ff0!important}html[data-skin] .ring .arc.l
   html[data-skin=desk] .desk-left{padding:4px 16px 14px!important}
   html[data-skin=desk] .desk-card,html[data-skin=desk][data-view=quote] .desk-card{flex:1 1 auto;border-radius:28px 28px 0 0!important;border:0!important;border-top:1px solid #252a38!important;box-shadow:none!important;padding:20px 16px 110px!important}
 }
+
+/* ===== v16: history list, limit tiers, support info, currency signs, nudge, Orbit quote card ===== */
+html[data-skin=orbit]{--surface2:#f3f4fb}
+/* history: a clean list, amount and status only */
+.hist{gap:0!important;margin:12px 0 0!important}
+.hxrow{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:14px 4px;background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;transform:none!important;transition:background .2s}
+.hist li:last-child .hxrow{border-bottom:0!important}
+.hxrow:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)!important}
+.hx-ic{width:44px;height:44px;border-radius:14px;background:var(--surface2);display:grid;place-items:center}
+.hx-ic .brand-ico{width:26px;height:26px}
+.hx-m b{display:block;font-size:15px}.hx-m small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.hx-r{display:grid;gap:4px;justify-items:end}.hx-r b{font:600 17px var(--num);letter-spacing:-.01em}
+.st{font-style:normal;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
+.st i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.ok{color:var(--ok)}.st.info{color:#1d4ff0}.st.muted{color:#8a8fa6}
+html[data-skin=desk] .st.info{color:#8fb0ff}
+/* limit tiers: name small, amount big, naira under it */
+.rhead{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:nowrap}
+.rhead .tn{font-size:12.5px;font-weight:600;color:var(--muted)}
+.tbig{display:block;font:600 28px/1.1 var(--num);letter-spacing:-.02em;margin-top:2px}
+.rbody .eq{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.rung.locked .tbig{color:var(--muted)}
+/* support: facts and quick answers */
+.bubbles{display:none!important}
+.sup-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.sup-info div{background:var(--surface2);border-radius:16px;padding:12px;display:grid;gap:3px;align-content:start}
+.sup-info small{color:var(--muted);font-size:11.5px}.sup-info b{font-size:13px;line-height:1.25}
+.faq{display:grid;margin-top:6px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 2px;font-weight:600;font-size:14.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;color:var(--muted);transition:transform .2s}
+.faq details[open] summary svg{transform:rotate(90deg)}
+.faq p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5;text-align:left}
+/* "fill this first" */
+.btn:disabled:not(.is-loading):not(.is-done){pointer-events:none}
+.nudge{margin:8px 2px 0;color:#d1324d;font-size:13px;font-weight:600;text-align:left;animation:rise .3s both}
+html[data-skin=stage] .nudge{text-align:center}
+html[data-skin=desk] .nudge{color:#ff8ea0}
+@keyframes shk{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.shake{animation:shk .45s}
+/* currency sign in front of every amount */
+html[data-skin=stage] .arow .sym{display:block!important;order:1;margin-left:auto;font:600 32px var(--num);color:#8a90ab}
+html[data-skin=stage] .arow{flex-direction:row!important}
+html[data-skin=stage] .arow .cur-pill{order:0}
+html[data-skin=stage] #cny,html[data-skin=stage] #ngn{order:2;flex:0 0 auto!important;width:var(--w,2ch)!important;min-width:1ch!important;text-align:right!important}
+@media (max-width:640px){
+  html[data-skin=orbit] .arow .sym,html[data-skin=desk] .arow .sym{display:block!important;font:600 34px var(--num);color:#8a90ab;margin-right:-6px}
+  html[data-skin=desk] .arow .sym{font-size:28px;color:#8ea0d6}
+  html[data-skin=stage] .arow .sym{font-size:32px}
+  /* Orbit: left-aligned account pages */
+  html[data-skin=orbit] .view[data-view=history] h1,html[data-skin=orbit] .view[data-view=limits] h1,html[data-skin=orbit] .view[data-view=support] h1{text-align:left!important}
+  html[data-skin=orbit] .view[data-view=history] .eyebrow,html[data-skin=orbit] .view[data-view=limits] .eyebrow,html[data-skin=orbit] .view[data-view=support] .eyebrow{text-align:left!important}
+  /* Orbit quote: the "you send" card and its summary are one card; the button sits apart */
+  html[data-skin=orbit] .view[data-view=quote] .acard.pay{border-radius:26px 26px 0 0!important;padding-bottom:10px!important}
+  html[data-skin=orbit] .view[data-view=quote] .rows{background:#fff!important;backdrop-filter:none!important;margin:0!important;padding:2px 18px 14px!important;border-radius:0 0 26px 26px!important;box-shadow:0 14px 28px -18px rgba(40,40,120,.3)!important}
+  html[data-skin=orbit] .view[data-view=quote] .rows div:first-child{border-top:1px solid rgba(20,30,90,.07)}
+  html[data-skin=orbit] .view[data-view=quote] .rows div:nth-child(2){border-bottom:0}
+  html[data-skin=orbit] .view[data-view=quote] .rows div:nth-child(3),html[data-skin=orbit] .view[data-view=quote] .updline,html[data-skin=orbit] .view[data-view=quote] .dest{display:none!important}
+  html[data-skin=orbit] .view[data-view=quote] #next{margin-top:18px!important}
+}
+@media (max-width:640px){
+  html[data-skin=orbit] .card,html[data-skin=orbit] .card.calc{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  html[data-skin=orbit] .view[data-view=quote] .acard.pay{margin-bottom:-1px!important}
+}

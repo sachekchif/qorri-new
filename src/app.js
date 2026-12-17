@@ -335,7 +335,7 @@ VIEWS.quote = {
     ngn.addEventListener('blur', () => { ngn.value = nf.format(quoteFor(S.cny).total); });
     $('#upd', r).addEventListener('click', e => { const b = e.currentTarget; b.classList.remove('turning'); void b.offsetWidth; b.classList.add('turning'); gl3d().pulse(.7); toast('Rate refreshed · 1 CNY = ' + fmtN(RATE)); });
     inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !next.disabled) next.click(); });
-    next.addEventListener('click', () => go('recipient'));
+    next.addEventListener('click', async () => { if (busy) return; await morph(next, 650); go('recipient'); });
     check();
   },
 };
@@ -402,7 +402,7 @@ VIEWS.recipient = {
     drop.addEventListener('drop', e => takeFile(e.dataTransfer.files[0]));
     $$('[data-pref]', r).forEach(b => b.addEventListener('click', () => { S.pref = S.pref === b.dataset.pref ? '' : b.dataset.pref; $$('[data-pref]', r).forEach(x => x.classList.toggle('on', x.dataset.pref === S.pref)); }));
     $('#pskip', r).addEventListener('click', () => { S.pref = ''; $$('[data-pref]', r).forEach(x => x.classList.remove('on')); toast('No problem, skipped'); });
-    next.addEventListener('click', () => go('review'));
+    next.addEventListener('click', async () => { if (busy) return; await morph(next, 650); go('review'); });
     refresh();
   },
 };
@@ -791,3 +791,12 @@ function fitBand(){
   });
 }
 addEventListener('resize',fitBand); new MutationObserver(fitBand).observe(document.getElementById('app'),{childList:true,subtree:true}); fitBand();
+
+/* every primary button carries the same trailing icon chip, so none looks unbalanced */
+function balanceButtons() {
+  document.querySelectorAll('.btn.primary').forEach(b => {
+    if (b.classList.contains('is-loading') || b.classList.contains('is-done')) return;
+    if (![...b.children].some(c => c.tagName.toLowerCase() === 'svg')) b.insertAdjacentHTML('beforeend', ICON.right);
+  });
+}
+new MutationObserver(balanceButtons).observe(document.getElementById('app'), { childList: true, subtree: true }); balanceButtons();

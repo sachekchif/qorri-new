@@ -1010,3 +1010,16 @@ html[data-skin=stage] .fine{text-align:center}
 .sc-btn svg{flex:none}button.sc-btn{font:inherit;cursor:pointer;border:0}
 @media (max-width:640px){.scanbox{flex-direction:column;align-items:center;text-align:center;padding:18px 14px}.scanbox .sc-t{align-items:center;text-align:center}.sc-btns{width:100%}.sc-btns .sc-btn{padding:13px 14px;font-size:15px}
 .two{grid-template-columns:1fr!important}.pchips{justify-content:center}}
+
+/* ===== v13 mobile fixes: brand-blue Continue with the arrow on the right, visible active tab, working loading morph ===== */
+html[data-skin=stage] #next{background:linear-gradient(#3a6cf6,#1d4ff0)!important;color:#fff!important}
+html[data-skin=stage] #next > svg:last-child{background:#fff!important;color:#1d4ff0!important}
+@media (max-width:640px){
+  html[data-skin=orbit] #next{position:relative;width:100%;height:60px;padding:0 10px 0 28px!important;justify-content:space-between;background:linear-gradient(#3a6cf6,#1d4ff0)!important;color:#fff!important;box-shadow:0 18px 30px -16px rgba(29,79,240,.7)!important}
+  html[data-skin=orbit] #next > svg:last-child{position:static;transform:none;width:42px;height:42px;padding:12px;background:#fff;color:#1d4ff0}
+  html[data-skin=orbit] #next.is-loading,html[data-skin=orbit] #next.is-done{padding:0!important;justify-content:center;width:60px!important;margin-left:auto;margin-right:auto;display:flex}
+  html[data-skin=orbit] #next.is-done > svg{position:static;background:none;color:#fff;width:24px;height:24px;padding:0}
+  .topbar nav .navbtn[aria-current]{color:#1d4ff0!important;background:#e8eeff!important;font-weight:700}
+  html[data-skin=desk] .topbar nav .navbtn[aria-current]{background:#2f62f4!important;color:#fff!important}
+  .topbar nav .navbtn[aria-current]::after{content:'';position:absolute;left:50%;bottom:3px;width:16px;height:3px;border-radius:3px;background:currentColor;transform:translateX(-50%)}
+}

@@ -171,7 +171,7 @@ function topbar() {
 function shell() {
   const kind = kindOf(S.view);
   if (S.skin === 'orbit') return `<div class="shell orbit">${topbar()}<main class="orbit-main"><h2 class="orbit-title t1" id="otitle" aria-live="polite"></h2><div class="card ${kind === 'page' ? 'wide' : ''}" id="card"><div id="slot"></div></div><h2 class="orbit-title t2" id="otitle2" aria-hidden="true"></h2></main></div>`;
-  if (S.skin === 'stage') return `<div class="shell stage ${kind}">${topbar()}<section class="stage-art"><div class="art-copy"><h2 id="art-h"></h2><p id="art-p"></p></div></section><section class="stage-panel"><div class="panel-inner"><div id="slot"></div></div></section></div>`;
+  if (S.skin === 'stage') return `<div class="shell stage ${kind}">${topbar()}<section class="stage-art"><div class="art-band"><video class="art-video" src="/stage-ref.mp4" autoplay muted loop playsinline preload="auto"></video></div><div class="art-copy"><h2 id="art-h"></h2><p id="art-p"></p></div></section><section class="stage-panel"><div class="panel-inner"><div id="slot"></div></div></section></div>`;
   if (kind === 'flow') return `<div class="shell desk flow">${topbar()}<main class="desk-main"><section class="desk-left" id="side"><div id="chart"></div></section><section class="desk-card"><div id="slot"></div></section></main></div>`;
   return `<div class="shell desk page">${topbar()}<main class="desk-main single"><section class="desk-card wide"><div id="slot"></div></section></main></div>`;
 }

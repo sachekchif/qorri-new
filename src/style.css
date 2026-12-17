@@ -868,6 +868,7 @@ html[data-skin=desk] .ratebar .seg .on,html[data-skin=desk] .ratebar .lbl.on{bac
 html[data-skin=desk] .ratebar .lbl{color:var(--muted)}
 html[data-skin=desk] #switcher .on,html[data-skin=desk] #switcher .ind{color:#0b0d12}
 
+html[data-skin=stage] #gl{display:none}
 /* the reference clip is cropped to just its art (no logo, menu or footer) and faded into a matching pastel backdrop */
 html[data-skin=stage] .stage-art{background:linear-gradient(180deg,#c9c6f3 0%,#e4dcf0 45%,#f1d9d6 100%)!important}
 .art-band{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);overflow:hidden;z-index:0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
@@ -895,7 +896,3 @@ html[data-skin=desk] .desk-left .chart-head small{font-size:14px}
   html[data-skin=desk] .desk-main:not(.single){flex:1;min-height:0;align-items:stretch;padding-bottom:84px}
   html[data-skin=desk] .desk-card{max-height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#30364a transparent}
 }
-
-html[data-skin=stage] .stage-art{background:none!important}
-html[data-skin=stage] body{background:linear-gradient(180deg,#c9c6f3 0%,#e6def1 42%,#f3dcd8 100%)}
-.art-band{display:none}

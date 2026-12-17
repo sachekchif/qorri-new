@@ -2,6 +2,3 @@ node_modules
 dist
 patch-stage.cjs
 .claude
-public/frames.html
-patch-stage2.cjs
-public/stage-ref.mp4

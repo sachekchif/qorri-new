@@ -21,6 +21,9 @@ const Scene3D = (() => {
   const PAL = {
     flag: { n: { a: '#14a866', b: '#066a3c', sym: '#ffffff', ring: '#f5d98a' }, c: { a: '#ec4a3b', b: '#a3180f', sym: '#ffe07a', ring: '#f5d98a' } },
     silver: { n: { a: '#f1f3f6', b: '#9aa1ac', sym: '#555b65', ring: '#ffffff' }, c: { a: '#f1f3f6', b: '#9aa1ac', sym: '#555b65', ring: '#ffffff' } },
+    gold: { n: { a: '#f4d27a', b: '#b78a24', sym: '#6b4a08', ring: '#ffe9a8' }, c: { a: '#f4d27a', b: '#b78a24', sym: '#6b4a08', ring: '#ffe9a8' } },
+    bronze: { n: { a: '#e0a27c', b: '#9a5d3d', sym: '#5a2f18', ring: '#f2c3a3' }, c: { a: '#e0a27c', b: '#9a5d3d', sym: '#5a2f18', ring: '#f2c3a3' } },
+    lav: { n: { a: '#c9c8ee', b: '#7d79c4', sym: '#2c2a6b', ring: '#e8e7fb' }, c: { a: '#c9c8ee', b: '#7d79c4', sym: '#2c2a6b', ring: '#e8e7fb' } },
     dark: { n: { a: '#14161d', b: '#08090d', sym: '#7fa8ff', ring: '#1d4ff0' }, c: { a: '#14161d', b: '#08090d', sym: '#7fa8ff', ring: '#1d4ff0' } },
   };
   function face(sym, variant, emissive, rot = 0) {
@@ -37,8 +40,8 @@ const Scene3D = (() => {
   const GEO = { body: new T.CylinderGeometry(1, 1, .17, 72, 1, false), rim: new T.TorusGeometry(1.0, .06, 20, 96) };
   function coin(sym, variant) {
     const other = sym === '₦' ? '¥' : '₦', glow = variant === 'dark';
-    const side = new T.MeshStandardMaterial({ color: variant === 'flag' ? 0xe8c15a : variant === 'silver' ? 0xdfe3ea : 0x2b2b30, metalness: 1, roughness: variant === 'silver' ? .18 : .28, emissive: glow ? 0x2255ff : 0x000000, emissiveIntensity: glow ? .55 : 0 });
-    const cap = (s, rot) => new T.MeshStandardMaterial({ map: face(s, variant, false, rot), emissiveMap: glow ? face(s, variant, true, rot) : null, emissive: glow ? 0xffffff : 0x000000, emissiveIntensity: glow ? 1.25 : 0, metalness: variant === 'flag' ? .22 : .7, roughness: variant === 'silver' ? .3 : .42 });
+    const side = new T.MeshStandardMaterial({ color: ({ flag: 0xe8c15a, silver: 0xdfe3ea, gold: 0xf0c75a, bronze: 0xd29671, lav: 0xb9b6ec })[variant] || 0x2b2b30, metalness: 1, roughness: variant === 'silver' ? .18 : .26, emissive: glow ? 0x2255ff : 0x000000, emissiveIntensity: glow ? .55 : 0 });
+    const cap = (s, rot) => new T.MeshStandardMaterial({ map: face(s, variant, false, rot), emissiveMap: glow ? face(s, variant, true, rot) : null, emissive: glow ? 0xffffff : 0x000000, emissiveIntensity: glow ? 1.25 : 0, metalness: variant === 'flag' ? .22 : .75, roughness: variant === 'silver' ? .3 : .36 });
     const body = new T.Mesh(GEO.body, [side, cap(sym, FACE_ROT), cap(other, -FACE_ROT)]); body.rotation.x = Math.PI / 2;
     const r1 = new T.Mesh(GEO.rim, side), r2 = new T.Mesh(GEO.rim, side); r1.position.z = .085; r2.position.z = -.085;
     const g = new T.Group(); g.add(body, r1, r2); g.userData.mats = [side]; return g;
@@ -47,7 +50,7 @@ const Scene3D = (() => {
   /* ---- procedural studio environments for reflections ---- */
   function env(kind) {
     const s = new T.Scene(), c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
-    const stops = { orbit: [[0, '#fff9ee'], [.5, '#efe3cf'], [1, '#cdb994']], stage: [[0, '#ffffff'], [.28, '#c9d6f5'], [.45, '#0b1230'], [.6, '#4a63b8'], [.82, '#8fb0ff'], [1, '#e6eeff']], desk: [[0, '#14171f'], [.55, '#08090c'], [1, '#08153a']] }[kind];
+    const stops = { orbit: [[0, '#fff9ee'], [.5, '#efe3cf'], [1, '#cdb994']], stage: [[0, '#ffffff'], [.25, '#d8d5f6'], [.42, '#4b4860'], [.55, '#f4e8e4'], [.78, '#e6b3b8'], [1, '#fff4ef']], desk: [[0, '#14171f'], [.55, '#08090c'], [1, '#08153a']] }[kind];
     stops.forEach(([o, col]) => gr.addColorStop(o, col)); g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
     const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding;
     s.add(new T.Mesh(new T.SphereGeometry(30, 32, 16), new T.MeshBasicMaterial({ map: tex, side: T.BackSide })));
@@ -132,36 +135,47 @@ const Scene3D = (() => {
       });
     } };
   }
+  /* Stage: a broad chrome ribbon seen side-on (valley in the middle, hill at the left whose underside shows mauve).
+     Big coins roll down it from the top right to the bottom left, turning as they go. Modelled on the reference clip. */
   function buildStage(sc) {
-    lights(sc, 1.2); const g = new T.Group(); sc.add(g);
-    const SEG = 220, ACR = 10, W = 5.2, L = 19, geo = new T.PlaneGeometry(1, 1, SEG, ACR), pos = geo.attributes.position;
-    const mat = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: .12, clearcoat: 1, clearcoatRoughness: .06, side: T.DoubleSide, envMapIntensity: 1.7 });
-    g.add(new T.Mesh(geo, mat));
-    /* a broad, mostly flat ribbon that dips into a valley, seen from above; coins roll along it like wheels */
-    const Cy = (u, t) => 1.5 * Math.cos((u - .42) * 4.3) - .6 + .12 * Math.sin(t * .5 + u * 3);
-    const TH = (u, t) => .3 + .22 * Math.sin(u * 3.2 + t * .3);
-    const P = (u, v, t, o = new T.Vector3()) => { const th = TH(u, t); return o.set((u - .5) * L, Cy(u, t) + v * W * Math.sin(th), v * W * Math.cos(th)); };
-    const r = rnd(5), coins = [], tmp = [new T.Vector3(), new T.Vector3(), new T.Vector3()], n = new T.Vector3(), tg = new T.Vector3(), cr = new T.Vector3(), ax = new T.Vector3(), Z = new T.Vector3(0, 0, 1), q1 = new T.Quaternion(), q2 = new T.Quaternion();
-    const kinds = ['silver', 'flag', 'silver', 'silver', 'flag', 'silver', 'silver'];
-    for (let i = 0; i < 7; i++) { const o = coin(i % 2 ? '¥' : '₦', kinds[i]); const sc2 = .62 + r() * .3; o.scale.setScalar(sc2); g.add(o); coins.push({ o, s: sc2, u: i / 7 + r() * .04, sp: .028 + r() * .012, v: -.18 + r() * .36 }); }
-    const hero = coin('₦', 'flag'); hero.scale.setScalar(.95); g.add(hero);
-    /* stand the coin on its rim on the ribbon, axle across the ribbon, and roll it by the distance travelled */
-    const roll = (o, u, v, t, rad, dist) => {
-      P(u, v, t, tmp[0]); tg.copy(P(u + .003, v, t, tmp[1])).sub(P(u - .003, v, t, tmp[2])).normalize();
-      P(u, v + .1, t, tmp[2]).sub(tmp[0]); n.crossVectors(tg, tmp[2]).normalize(); if (n.y < 0) n.negate();
-      cr.crossVectors(tg, n).normalize(); if (cr.z < 0) cr.negate();
-      ax.copy(cr).addScaledVector(tg, .42).normalize();
-      o.position.copy(tmp[0]).addScaledVector(n, rad);
-      q1.setFromUnitVectors(Z, ax); q2.setFromAxisAngle(ax, -dist / rad); o.quaternion.copy(q2.multiply(q1));
+    lights(sc, 1.1); const g = new T.Group(); sc.add(g);
+    const SEG = 260, HW = 1.55, X0 = -8.5, X1 = 8.5;
+    const PX = (u) => X0 + (X1 - X0) * u;
+    const Y = x => 1.75 * Math.cos((x + 4) * Math.PI / 5.2) - .55 + Math.max(0, x - 3.2) * .55 - Math.max(0, -x - 4.4) * .5;
+    const PH = x => { const k = Math.min(1, Math.max(0, (-x - .8) / 4.4)); return .42 - 1.5 * k * k * (3 - 2 * k); };
+    const tg = new T.Vector3(), W = new T.Vector3(), N = new T.Vector3(), C = new T.Vector3();
+    const frameAt = (x, t) => {
+      const e = .02, y0 = Y(x - e) , y1 = Y(x + e); tg.set(2 * e, y1 - y0, 0).normalize();
+      const ph = PH(x) + .06 * Math.sin(t * .4 + x * .5);
+      W.set(Math.sin(ph) * tg.y, -Math.sin(ph) * tg.x, Math.cos(ph)); N.crossVectors(W, tg).normalize(); if (N.y < 0) N.negate();
+      C.set(x, Y(x), 0);
     };
+    const geo = new T.PlaneGeometry(1, 1, SEG, 8), pos = geo.attributes.position;
+    const chrome = new T.MeshPhysicalMaterial({ color: 0xf4f4fa, metalness: 1, roughness: .13, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: 1.6, side: T.FrontSide });
+    const mauve = new T.MeshPhysicalMaterial({ color: 0xb86f86, metalness: .55, roughness: .38, clearcoat: .6, envMapIntensity: .9, side: T.BackSide });
+    g.add(new T.Mesh(geo, chrome), new T.Mesh(geo, mauve));
+    const tmp = new T.Vector3();
+    const kinds = [['₦', 'gold'], ['¥', 'bronze'], ['₦', 'silver'], ['¥', 'lav'], ['₦', 'flag']];
+    const coins = kinds.map(([sym, kind], i) => {
+      const inner = coin(sym, kind), outer = new T.Group(); outer.add(inner); g.add(outer);
+      const r = .82 + (i % 3) * .06; inner.scale.setScalar(r);
+      return { outer, inner, r, x: 7 - i * 3.4, lane: (i % 2 ? .35 : -.25), yaw: (i % 2 ? .38 : -.3), sp: 1.0 + (i % 3) * .08, ph: i * 1.7 };
+    });
     return { g, update(dt, t) {
-      for (let i = 0; i <= SEG; i++) { const u = i / SEG; for (let j = 0; j <= ACR; j++) { P(u, j / ACR - .5, t, tmp[0]); pos.setXYZ(j * (SEG + 1) + i, tmp[0].x, tmp[0].y, tmp[0].z); } }
+      for (let i = 0; i <= SEG; i++) { const x = PX(i / SEG); frameAt(x, t);
+        for (let j = 0; j <= 8; j++) { const v = j / 8 - .5; pos.setXYZ(j * (SEG + 1) + i, C.x + W.x * v * HW * 2, C.y + W.y * v * HW * 2, C.z + W.z * v * HW * 2); } }
       pos.needsUpdate = true; geo.computeVertexNormals();
-      coins.forEach(c => { c.u -= dt * c.sp * (1 + energy * 4); if (c.u < -.05) c.u = 1.05; roll(c.o, c.u, c.v, t, c.s, (1 - c.u) * L); });
-      roll(hero, .9 - Math.min(1, Math.max(0, shown)) * .76, 0, t, .95, shown * L * .8 + t * .6);
-      g.rotation.x = .82; g.rotation.z = .5; g.scale.setScalar(Math.max(.4, halfW / 8.4)); g.position.set(0, -halfH * .12, 0);
+      coins.forEach(c => {
+        c.x -= dt * c.sp * (1 + energy * 3); if (c.x < -9) c.x += 18;
+        frameAt(c.x, t); const slope = Math.atan2(tg.y, tg.x);
+        tmp.copy(C).addScaledVector(W, c.lane * HW).addScaledVector(N, c.r * 1.02);
+        c.outer.position.copy(tmp); c.outer.rotation.set(0, c.yaw + Math.sin(t * .7 + c.ph) * .12, slope);
+        c.inner.rotation.z = -c.x / c.r;
+      });
+      g.rotation.x = .22; g.rotation.y = px * .06; g.scale.setScalar(Math.max(.34, halfW / 4.6)); g.position.set(0, -halfH * .06, 0);
     } };
   }
+
   function buildDesk(sc) { return { g: sc, update() {} }; }
 
   /* ---- plumbing ---- */

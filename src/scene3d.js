@@ -20,10 +20,10 @@ const Scene3D = (() => {
   /* ---- coin faces drawn on canvas ---- */
   const PAL = {
     flag: { n: { a: '#14a866', b: '#066a3c', sym: '#ffffff', ring: '#f5d98a' }, c: { a: '#ec4a3b', b: '#a3180f', sym: '#ffe07a', ring: '#f5d98a' } },
-    silver: { n: { a: '#f1f3f6', b: '#9aa1ac', sym: '#555b65', ring: '#ffffff' }, c: { a: '#f1f3f6', b: '#9aa1ac', sym: '#555b65', ring: '#ffffff' } },
-    gold: { n: { a: '#f4d27a', b: '#b78a24', sym: '#6b4a08', ring: '#ffe9a8' }, c: { a: '#f4d27a', b: '#b78a24', sym: '#6b4a08', ring: '#ffe9a8' } },
-    bronze: { n: { a: '#e0a27c', b: '#9a5d3d', sym: '#5a2f18', ring: '#f2c3a3' }, c: { a: '#e0a27c', b: '#9a5d3d', sym: '#5a2f18', ring: '#f2c3a3' } },
-    lav: { n: { a: '#c9c8ee', b: '#7d79c4', sym: '#2c2a6b', ring: '#e8e7fb' }, c: { a: '#c9c8ee', b: '#7d79c4', sym: '#2c2a6b', ring: '#e8e7fb' } },
+    silver: { n: { a: '#f1f3f6', b: '#9aa1ac', sym: '#aab0bb', ring: '#ffffff' }, c: { a: '#f1f3f6', b: '#9aa1ac', sym: '#aab0bb', ring: '#ffffff' } },
+    gold: { n: { a: '#f4d27a', b: '#b78a24', sym: '#d2a640', ring: '#f6dc90' }, c: { a: '#f4d27a', b: '#b78a24', sym: '#d2a640', ring: '#f6dc90' } },
+    bronze: { n: { a: '#e0a27c', b: '#9a5d3d', sym: '#b9764f', ring: '#e8b08e' }, c: { a: '#e0a27c', b: '#9a5d3d', sym: '#b9764f', ring: '#e8b08e' } },
+    lav: { n: { a: '#c9c8ee', b: '#7d79c4', sym: '#9794d6', ring: '#e8e7fb' }, c: { a: '#c9c8ee', b: '#7d79c4', sym: '#9794d6', ring: '#e8e7fb' } },
     dark: { n: { a: '#14161d', b: '#08090d', sym: '#7fa8ff', ring: '#1d4ff0' }, c: { a: '#14161d', b: '#08090d', sym: '#7fa8ff', ring: '#1d4ff0' } },
   };
   function face(sym, variant, emissive, rot = 0) {
@@ -36,12 +36,19 @@ const Scene3D = (() => {
     g.font = '700 290px "Inter Variable", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = p.sym; g.fillText(sym, 256, 276);
     const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 8; t.center.set(.5, .5); t.rotation = rot; return t;
   }
+  function bumpFace(sym, rot = 0) {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = '#fff'; g.lineWidth = 7; g.beginPath(); g.arc(128, 128, 116, 0, 7); g.stroke(); g.lineWidth = 3; g.beginPath(); g.arc(128, 128, 104, 0, 7); g.stroke();
+    g.font = '700 150px "Inter Variable", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(sym, 128, 138);
+    const t = new T.CanvasTexture(c); t.center.set(.5, .5); t.rotation = rot; return t;
+  }
   const FACE_ROT = Math.PI / 2;
   const GEO = { body: new T.CylinderGeometry(1, 1, .17, 72, 1, false), rim: new T.TorusGeometry(1.0, .06, 20, 96) };
   function coin(sym, variant) {
     const other = sym === '₦' ? '¥' : '₦', glow = variant === 'dark';
     const side = new T.MeshStandardMaterial({ color: ({ flag: 0xe8c15a, silver: 0xdfe3ea, gold: 0xf0c75a, bronze: 0xd29671, lav: 0xb9b6ec })[variant] || 0x2b2b30, metalness: 1, roughness: variant === 'silver' ? .18 : .26, emissive: glow ? 0x2255ff : 0x000000, emissiveIntensity: glow ? .55 : 0 });
-    const cap = (s, rot) => new T.MeshStandardMaterial({ map: face(s, variant, false, rot), emissiveMap: glow ? face(s, variant, true, rot) : null, emissive: glow ? 0xffffff : 0x000000, emissiveIntensity: glow ? 1.25 : 0, metalness: variant === 'flag' ? .22 : .75, roughness: variant === 'silver' ? .3 : .36 });
+    const emb = variant === 'gold' || variant === 'bronze' || variant === 'silver' || variant === 'lav';
+    const cap = (s, rot) => new T.MeshStandardMaterial({ bumpMap: emb ? bumpFace(s, rot) : null, bumpScale: emb ? 2.6 : 0, map: face(s, variant, false, rot), emissiveMap: glow ? face(s, variant, true, rot) : null, emissive: glow ? 0xffffff : 0x000000, emissiveIntensity: glow ? 1.25 : 0, metalness: variant === 'flag' ? .22 : .75, roughness: variant === 'silver' ? .3 : .36 });
     const body = new T.Mesh(GEO.body, [side, cap(sym, FACE_ROT), cap(other, -FACE_ROT)]); body.rotation.x = Math.PI / 2;
     const r1 = new T.Mesh(GEO.rim, side), r2 = new T.Mesh(GEO.rim, side); r1.position.z = .085; r2.position.z = -.085;
     const g = new T.Group(); g.add(body, r1, r2); g.userData.mats = [side]; return g;
@@ -158,19 +165,19 @@ const Scene3D = (() => {
     const kinds = [['₦', 'gold'], ['¥', 'bronze'], ['₦', 'silver'], ['¥', 'lav'], ['₦', 'flag']];
     const coins = kinds.map(([sym, kind], i) => {
       const inner = coin(sym, kind), outer = new T.Group(); outer.add(inner); g.add(outer);
-      const r = .82 + (i % 3) * .06; inner.scale.setScalar(r);
-      return { outer, inner, r, x: 7 - i * 3.4, lane: (i % 2 ? .35 : -.25), yaw: (i % 2 ? .38 : -.3), sp: 1.0 + (i % 3) * .08, ph: i * 1.7 };
+      const r = 1.02 + (i % 3) * .1; inner.scale.setScalar(r);
+      return { outer, inner, r, x: [7.5, 5.6, 4.6, 2.2, 1.0][i], lane: [.1, -.55, .5, -.2, .6][i], yaw: [.5, -.4, .3, -.5, .45][i], sp: .62 + (i % 3) * .07, ph: i * 1.9 };
     });
     return { g, update(dt, t) {
       for (let i = 0; i <= SEG; i++) { const x = PX(i / SEG); frameAt(x, t);
         for (let j = 0; j <= 8; j++) { const v = j / 8 - .5; pos.setXYZ(j * (SEG + 1) + i, C.x + W.x * v * HW * 2, C.y + W.y * v * HW * 2, C.z + W.z * v * HW * 2); } }
       pos.needsUpdate = true; geo.computeVertexNormals();
       coins.forEach(c => {
-        c.x -= dt * c.sp * (1 + energy * 3); if (c.x < -9) c.x += 18;
+        c.x -= dt * c.sp * (1 + energy * 3); if (c.x < -9) c.x += 17;
         frameAt(c.x, t); const slope = Math.atan2(tg.y, tg.x);
         tmp.copy(C).addScaledVector(W, c.lane * HW).addScaledVector(N, c.r * 1.02);
-        c.outer.position.copy(tmp); c.outer.rotation.set(0, c.yaw + Math.sin(t * .7 + c.ph) * .12, slope);
-        c.inner.rotation.z = -c.x / c.r;
+        c.outer.position.copy(tmp); c.outer.rotation.set(Math.sin(t * .6 + c.ph) * .08, c.yaw + Math.sin(t * .8 + c.ph) * .35, slope * .6 + Math.sin(t * 1.1 + c.ph) * .1);
+        c.inner.rotation.z = 0;
       });
       g.rotation.x = .22; g.rotation.y = px * .06; g.scale.setScalar(Math.max(.34, halfW / 4.6)); g.position.set(0, -halfH * .06, 0);
     } };

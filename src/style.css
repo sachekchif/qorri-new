@@ -1156,3 +1156,6 @@ html[data-skin=stage] #cny,html[data-skin=stage] #ngn{order:2;flex:0 0 auto!impo
   html[data-skin=orbit] .card,html[data-skin=orbit] .card.calc{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   html[data-skin=orbit] .view[data-view=quote] .acard.pay{margin-bottom:-1px!important}
 }
+
+/* v17: Stage text fields always start from the left (amount boxes stay right-aligned) */
+html[data-skin=stage] input:not(#cny):not(#ngn):not([type=checkbox]):not([type=file]),html[data-skin=stage] textarea{text-align:left!important}

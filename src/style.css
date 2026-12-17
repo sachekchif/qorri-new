@@ -1273,3 +1273,11 @@ html[data-skin=desk] .topbar nav .navbtn:hover{background:#232838;color:#fff}
 .knob{display:grid!important;place-items:center;padding:0!important;line-height:0!important}
 .knob svg{display:block!important;margin:0!important}
 .knob::before,.knob::after{position:absolute!important}
+
+/* v24: countdown — blue time left drains, the used part turns white; no moving dot */
+.sweep{display:none!important}
+html[data-skin] .ring .trk{stroke:#fff!important;stroke-width:6}
+html[data-skin] .timer .ring .arc{stroke-width:6}
+html[data-skin=orbit] .timer,html[data-skin=stage] .timer{background:#e8ecfa}
+html[data-skin=desk] .ring .trk{stroke:rgba(255,255,255,.9)!important}
+.timer .chip.ok,.timer .chip{background:linear-gradient(135deg,#3bd391,#12935f)!important;color:#fff!important;border:0!important;font-weight:700}

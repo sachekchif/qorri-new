@@ -1337,3 +1337,11 @@ html[data-skin=desk] .ring .trk{stroke:rgba(255,255,255,.9)!important}
 .rc-total b{font-size:14px;color:#fff}.rc-total strong{font:700 21px 'Inter Variable',sans-serif;color:#fff;letter-spacing:-.02em}
 .rc-foot{border-top:1px solid #e4e7f2;margin-top:14px;padding:14px 24px 20px}
 @media (max-width:520px){.rc-flow{grid-template-columns:1fr;gap:0;padding:16px 0}.rc-side.to{padding:18px 18px 0 18px}.rc-arr{top:auto;position:relative;left:auto;margin:6px auto -6px;display:grid;transform:rotate(90deg)}.rc-flow{display:flex;flex-direction:column}.rc-side strong{font-size:20px}.rc-top,.rc-title,.rc-sec,.rc-foot{padding-left:18px;padding-right:18px}.rc-flow,.rc-total{margin-left:18px;margin-right:18px}.rc-title h3{font-size:24px}.rc-wm{right:-120px}}
+
+/* v27: receipt — two plain cards, no arrow; the PDF button is centred */
+.rc-flow{background:none!important;padding:0!important;gap:12px;margin:20px 24px 8px!important}
+.rc-side,.rc-side.to{background:rgba(255,255,255,.78);border:1px solid #e4e7f2;border-radius:16px;padding:16px 16px 16px!important}
+.rc-arr{display:none!important}
+.rcpt-actions .btn{justify-content:center!important;padding-left:18px!important;padding-right:18px!important;gap:10px}
+.rcpt-actions .btn.primary > svg:last-child{order:-1;width:20px!important;height:20px!important;padding:0!important;background:none!important;box-shadow:none!important;color:#fff!important}
+@media (max-width:520px){.rc-flow{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}.rc-side.to{padding:16px!important}}

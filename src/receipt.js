@@ -25,7 +25,6 @@ export function receiptHtml(d) {
     <section class="rc-title"><h3>Payment receipt</h3><p>${esc(d.date)}</p><span class="rc-pill">${CK}Completed</span></section>
     <section class="rc-flow">
       <div class="rc-side"><small>YOU SENT</small><strong>NGN ${esc(d.total)}</strong><b>${esc(d.sender)}</b><span>Qorri account</span></div>
-      <i class="rc-arr">${ARROW}</i>
       <div class="rc-side to"><small>THEY RECEIVED</small><strong>CNY ${esc(d.cny)}</strong><b>${esc(d.name)}</b><span>Alipay · ${esc(d.alipay)}</span></div>
     </section>
     <section class="rc-sec"><dl>${[['Reference', d.ref, 'mono'], ['Date and time', d.date], ['Channel', 'Alipay'], ['Amount received', 'CNY ' + d.cny], ['Exchange rate', '1 CNY = NGN ' + d.rate], ['Service fee', 'NGN ' + d.fee]].map(([a, c, k]) => `<div><dt>${a}</dt><dd class="${k || ''}">${esc(c)}</dd></div>`).join('')}</dl></section>
@@ -63,27 +62,24 @@ export async function buildReceipt(d) {
   check(R - 25.4, 57, 3, GREEN, .5);
   font('bold', 8, GREEN); txt('COMPLETED', R - 21.5, 58.1, { cs: .4 });
 
-  /* who -> who */
-  const top = 84, h = 56;
-  doc.setGState(new doc.GState({ opacity: .62 })); fill(PANEL); doc.roundedRect(L, top, R - L, h, 4, 4, 'F'); doc.setGState(new doc.GState({ opacity: 1 }));
-  const mid = (L + R) / 2;
-  /* left: sent */
-  const colL = L + 9, colR = mid + 12;
-  font('bold', 7, MUTE); txt('YOU SENT', colL, top + 12, { cs: .9 }); txt('THEY RECEIVED', colR, top + 12, { cs: .9 });
-  font('bold', 11, MUTE); txt('NGN', colL, top + 25); const nw = doc.getTextWidth('NGN'); txt('CNY', colR, top + 25); const cw2 = doc.getTextWidth('CNY');
-  font('bold', 21, INK); txt(d.total, colL + nw + 2.5, top + 25);
-  font('bold', 21, BLUE); txt(d.cny, colR + cw2 + 2.5, top + 25);
-  stroke(LINE); doc.setLineWidth(.3); doc.line(colL, top + 32, mid - 12, top + 32); doc.line(colR, top + 32, R - 9, top + 32);
-  font('bold', 10.5, INK); txt(d.sender, colL, top + 41); txt(d.name, colR, top + 41);
-  font('normal', 8.8, MUTE); txt('Qorri account', colL, top + 47); txt('Alipay  ·  ' + d.alipay, colR, top + 47);
-  /* arrow between */
-  fill([255, 255, 255]); stroke(LINE); doc.setLineWidth(.4); doc.circle(mid, top + h / 2, 6, 'FD');
-  stroke(BLUE); doc.setLineWidth(.7); doc.setLineCap('round'); doc.setLineJoin('round');
-  doc.line(mid - 2.6, top + h / 2, mid + 2.6, top + h / 2); doc.lines([[1.5, -1.5], [-1.5, -1.5]], mid + 1.1, top + h / 2 + 1.5, [1, 1], 'S', false);
+  /* two cards: sent and received */
+  const top = 84, h = 52, gap = 6, cw = (R - L - gap) / 2, c2 = L + cw + gap;
+  const card = (x, label, cur, amt, amtC, name, sub) => {
+    doc.setGState(new doc.GState({ opacity: .78 })); fill([255, 255, 255]); stroke(LINE); doc.setLineWidth(.35); doc.roundedRect(x, top, cw, h, 4, 4, 'FD'); doc.setGState(new doc.GState({ opacity: 1 }));
+    const px = x + 8;
+    font('bold', 7, MUTE); txt(label, px, top + 11, { cs: .9 });
+    font('bold', 10.5, MUTE); txt(cur, px, top + 22.5); const w = doc.getTextWidth(cur);
+    font('bold', 20, amtC); txt(amt, px + w + 2.5, top + 22.5);
+    stroke(FAINT); doc.setLineWidth(.3); doc.line(px, top + 28, x + cw - 8, top + 28);
+    font('bold', 10.2, INK); txt(name, px, top + 37);
+    font('normal', 8.6, MUTE); txt(sub, px, top + 43);
+  };
+  card(L, 'YOU SENT', 'NGN', d.total, INK, d.sender, 'Qorri account');
+  card(c2, 'THEY RECEIVED', 'CNY', d.cny, BLUE, d.name, 'Alipay  ·  ' + d.alipay);
 
   /* details */
   const rows = [['Reference', d.ref, 'mono'], ['Date and time', d.date], ['Channel', 'Alipay'], ['Amount received', 'CNY ' + d.cny], ['Exchange rate', '1 CNY = NGN ' + d.rate], ['Service fee', 'NGN ' + d.fee]];
-  let y = 158;
+  let y = 154;
   rows.forEach(([a, b, k]) => {
     font('normal', 9.8, MUTE); txt(a, L, y);
     if (k === 'mono') { doc.setFont('courier', 'bold'); doc.setFontSize(10.2); ink(INK); } else font('bold', 10, INK);
@@ -92,9 +88,9 @@ export async function buildReceipt(d) {
   });
 
   /* total */
-  fill(BLUE); doc.roundedRect(L, 228, R - L, 20, 4, 4, 'F');
-  font('bold', 11, [255, 255, 255]); txt('Total paid', L + 8, 240.2);
-  font('bold', 18, [255, 255, 255]); txt('NGN ' + d.total, R - 8, 241, { align: 'right' });
+  fill(BLUE); doc.roundedRect(L, 224, R - L, 20, 4, 4, 'F');
+  font('bold', 11, [255, 255, 255]); txt('Total paid', L + 8, 236.2);
+  font('bold', 18, [255, 255, 255]); txt('NGN ' + d.total, R - 8, 237, { align: 'right' });
 
   /* footer */
   stroke(LINE); doc.setLineWidth(.3); doc.line(L, 266, R, 266);

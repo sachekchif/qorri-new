@@ -1005,3 +1005,8 @@ html[data-skin=stage] .prefs{background:none!important;border:0!important;box-sh
 html[data-skin=stage] .prefs .chips,html[data-skin=stage] .prefs [class*=chip]{justify-content:center}
 html[data-skin=stage] .input.fl{background:none!important;border:0!important;border-bottom:1.5px solid #dfe3f1!important;border-radius:0!important;box-shadow:none!important}
 html[data-skin=stage] .fine{text-align:center}
+
+.sc-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sc-btns .sc-btn{margin-top:0;flex:1 1 auto;justify-content:center}
+.sc-btn svg{flex:none}button.sc-btn{font:inherit;cursor:pointer;border:0}
+@media (max-width:640px){.scanbox{flex-direction:column;align-items:center;text-align:center;padding:18px 14px}.scanbox .sc-t{align-items:center;text-align:center}.sc-btns{width:100%}.sc-btns .sc-btn{padding:13px 14px;font-size:15px}
+.two{grid-template-columns:1fr!important}.pchips{justify-content:center}}

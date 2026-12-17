@@ -344,20 +344,23 @@ VIEWS.quote = {
 const rpHtml = () => { const R = S.rec, ok = R.id && R.name && R.qr === 'ok'; return `<div class="rc-top">${ALI}<b>Alipay</b><span class="rc-st ${ok ? 'ok' : ''}">${ok ? 'Ready to send' : R.qr === 'scanning' ? 'Reading QR…' : 'Waiting for details'}</span></div><div class="rc-name">${R.name ? esc(R.name) : 'Recipient name'}</div><div class="rc-id">${R.id ? esc(maskId(R.id)) : 'Alipay account'}</div><div class="rc-av">${R.name ? esc(R.name.trim()[0].toUpperCase()) : ICON.user}</div>`; };
 const QRSVG = "<svg viewBox=\"0 0 21 21\" aria-hidden=\"true\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M9 0h1v1h-1zM12 0h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM10 6h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM1 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM0 0h7v7h-7zM1 1v5h5v-5zM14 0h7v7h-7zM15 1v5h5v-5zM0 14h7v7h-7zM1 15v5h5v-5zM2 2h3v3h-3zM16 2h3v3h-3zM2 16h3v3h-3z\"/></svg>";
 const PREFS = [['Alipay', ALI], ['WeChat Pay', "<svg class=\"brand-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"6.5\" fill=\"#07c160\"/><ellipse cx=\"10\" cy=\"10.4\" rx=\"5.4\" ry=\"4.5\" fill=\"#fff\"/><ellipse cx=\"15.3\" cy=\"14.3\" rx=\"4.6\" ry=\"3.8\" fill=\"#fff\" stroke=\"#07c160\" stroke-width=\"1.1\"/><circle cx=\"8.3\" cy=\"9.4\" r=\".8\" fill=\"#07c160\"/><circle cx=\"11.7\" cy=\"9.4\" r=\".8\" fill=\"#07c160\"/></svg>"], ['Bank transfer', "<svg class=\"brand-ico bank\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"6.5\" fill=\"#0d1330\"/><path d=\"M12 5.5l7 3.2v1.3H5V8.7zM6.8 11h1.6v5H6.8zm4.2 0h2v5h-2zm4.6 0h1.6v5h-1.6zM5.5 17h13v1.6h-13z\" fill=\"#fff\"/></svg>"], ['Other', "<svg class=\"brand-ico other\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"6.5\" fill=\"#e3e8f6\"/><circle cx=\"7.5\" cy=\"12\" r=\"1.6\" fill=\"#0d1330\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" fill=\"#0d1330\"/><circle cx=\"16.5\" cy=\"12\" r=\"1.6\" fill=\"#0d1330\"/></svg>"]];
+const CAM = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.4"/></svg>';
+const isTouch = () => matchMedia('(pointer:coarse)').matches || innerWidth <= 640;
+const pickBtns = (alt) => isTouch() ? `<span class="sc-btns"><button type="button" class="sc-btn ${alt ? 'alt' : ''}" data-pick="cam">${CAM}Take photo</button><button type="button" class="sc-btn alt" data-pick="file">${ICON.upload}Upload</button></span>` : `<span class="sc-btn ${alt ? 'alt' : ''}">${alt ? 'Replace image' : ICON.upload + 'Choose image'}</span>`;
 const vfHtml = inner => `<div class="vf"><i></i><i></i><i></i><i></i>${inner}</div>`;
 const dropHtml = () => {
   const R = S.rec, f = R.file;
-  if (R.qr === 'none') return vfHtml(`<span class="qrph">${QRSVG}</span><span class="scanline idle"></span>`) + `<div class="sc-t"><b>Scan their Alipay QR</b><small>Drop it here or tap to choose. PNG or JPG, up to 5 MB.</small><span class="sc-btn">${ICON.upload}Choose image</span></div>`;
+  if (R.qr === 'none') return vfHtml(`<span class="qrph">${QRSVG}</span><span class="scanline idle"></span>`) + `<div class="sc-t"><b>Scan their Alipay QR</b><small>${isTouch() ? 'Snap it with your camera or pick one from your phone.' : 'Drop it here or tap to choose. PNG or JPG, up to 5 MB.'}</small>${pickBtns(false)}</div>`;
   const kb = (f.size / 1048576).toFixed(1) + ' MB', img = f.url ? `<img class="thumb" src="${f.url}" alt="">` : `<span class="qrph">${QRSVG}</span>`;
   if (R.qr === 'scanning') return vfHtml(`${img}<span class="scanline"></span>`) + `<div class="sc-t"><b>Reading the QR…</b><small>${esc(f.name)} · ${kb}</small><span class="spin dark"></span></div>`;
-  return vfHtml(`${img}<span class="okbadge">${ICON.check}</span>`) + `<div class="sc-t"><b>QR read. Name matches.</b><small>${esc(f.name)} · ${kb}</small><span class="sc-btn alt">Replace image</span></div>`;
+  return vfHtml(`${img}<span class="okbadge">${ICON.check}</span>`) + `<div class="sc-t"><b>QR read. Name matches.</b><small>${esc(f.name)} · ${kb}</small>${pickBtns(true)}</div>`;
 };
 VIEWS.recipient = {
   html() {
     const R = S.rec;
     return `${stepper(2)}<h1>Who is receiving?</h1>
     <p class="sub">Upload their Alipay QR and we read the name from it. Then check the details match.</p>
-    <div class="field"><div class="scanbox ${R.qr}" id="drop" tabindex="0" role="button" aria-label="Upload the recipient’s Alipay QR">${dropHtml()}</div><input type="file" id="qrfile" accept="image/*" hidden><small class="err" id="qrerr" hidden></small></div>
+    <div class="field"><div class="scanbox ${R.qr}" id="drop" tabindex="0" role="button" aria-label="Upload the recipient’s Alipay QR">${dropHtml()}</div><input type="file" id="qrfile" accept="image/*" hidden><input type="file" id="qrcam" accept="image/*" capture="environment" hidden><small class="err" id="qrerr" hidden></small></div>
     <div class="rcard" id="rp">${rpHtml()}</div>
     <div class="two">
       <div class="input fl" id="i-aid">${ICON.user}<div><label for="aid">Alipay account</label><input id="aid" value="${esc(R.id)}" placeholder="Phone or email" autocomplete="off"></div><span class="vtick">${ICON.check}</span></div>
@@ -387,10 +390,12 @@ VIEWS.recipient = {
       drop.className = 'scanbox scanning'; drop.innerHTML = dropHtml(); refresh();
       await sleep(1700);
       if (!drop.isConnected) { R.qr = 'ok'; return; }
-      R.qr = 'ok'; drop.className = 'scanbox ok'; drop.innerHTML = dropHtml(); if (!R.name.trim()) { R.name = 'Li Wei'; an.value = R.name; } refresh(true);
+      R.qr = 'ok'; drop.className = 'scanbox ok'; drop.innerHTML = dropHtml(); if (!R.name.trim()) { R.name = 'Li Wei'; an.value = R.name; } if (!validId(R.id)) { R.id = '+86 138 0013 2468'; aid.value = R.id; } refresh(true);
     };
-    drop.addEventListener('click', e => { if (R.qr === 'scanning') return; file.click(); });
-    drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } });
+    const cam = $('#qrcam', r);
+    drop.addEventListener('click', e => { if (R.qr === 'scanning') return; const pk = e.target.closest('[data-pick]'); if (pk) { e.stopPropagation(); (pk.dataset.pick === 'cam' ? cam : file).click(); return; } if (isTouch()) return; file.click(); });
+    cam.addEventListener('change', () => takeFile(cam.files[0]));
+    drop.addEventListener('keydown', e => { if (e.target === drop && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); file.click(); } });
     file.addEventListener('change', () => takeFile(file.files[0]));
     ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
     ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));

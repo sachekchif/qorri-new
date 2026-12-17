@@ -263,7 +263,7 @@ const chipFor = st => ({ awaiting: ['info', 'Awaiting payment'], checking: ['inf
 
 /* ---------- sign in ---------- */
 VIEWS.signin = {
-  html: () => `<div class="pass-head">${inviteTag()}<span class="route">${flag('ng')}<i></i>${flag('cn')}</span></div>
+  html: () => `<div class="pass-head"><span class="route">${flag('ng')}<i></i>${flag('cn')}</span>${inviteTag()}</div>
     <h1>Your invite gets you in.</h1>
     <p class="sub">Qorri is open to invited customers while we’re in pilot. Use the email address your account manager invited.</p>
     <div class="perf" aria-hidden="true"></div>

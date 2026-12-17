@@ -268,8 +268,8 @@ const chipFor = st => ({ awaiting: ['info', 'Awaiting payment'], checking: ['inf
 /* ---------- sign in ---------- */
 VIEWS.signin = {
   html: () => `<div class="pass-head">${inviteTag()}<span class="route">${flag('ng')}<i></i>${flag('cn')}</span></div>
-    <h1>Your invite gets you in.</h1>
-    <p class="sub">Qorri is open to invited customers while we’re in pilot. Use the email address your account manager invited.</p>
+    <h1>Send naira. Receive yuan.</h1>
+    <p class="sub">Lock a rate, pay by bank transfer, and track your payout to Alipay, all in one place. Sign in with the email you were invited with.</p>
     <div class="perf" aria-hidden="true"></div>
     <form id="fin" novalidate>
       <div class="field"><label for="email">Invited email</label>

@@ -104,7 +104,7 @@ const Scene3D = (() => {
     const stadium = (w, h, path) => { const r = h / 2, L = w - h; path.moveTo(-L / 2, -r); path.lineTo(L / 2, -r); path.absarc(L / 2, 0, r, -Math.PI / 2, Math.PI / 2, false); path.lineTo(-L / 2, r); path.absarc(-L / 2, 0, r, Math.PI / 2, Math.PI * 1.5, false); return path; };
     const ring = stadium(OW, OH, new T.Shape()); ring.holes.push(stadium(OW - BT * 2, OH - BT * 2, new T.Path()));
     const tg = new T.ExtrudeGeometry(ring, { depth: TD, bevelEnabled: false, curveSegments: 48 });
-    trk.add(new T.Mesh(tg, [toon(0x03060d), toon(0xdfe7ff)]));
+    trk.add(new T.Mesh(tg, [toon(innerWidth <= 640 ? 0x1d4ff0 : 0x03060d), toon(0xdfe7ff)]));
     const wc = OW - BT, hc = OH - BT;
     const stad = u => { const r = hc / 2, L = wc - hc, P = 2 * L + 2 * Math.PI * r; let q = (((u % 1) + 1) % 1) * P;
       if (q < L) return { x: -L / 2 + q, y: r, nx: 0, ny: 1 }; q -= L;
@@ -121,7 +121,7 @@ const Scene3D = (() => {
       orbV += (orbMode - orbV) * Math.min(1, dt * 2.4); const ev = orbV * orbV * (3 - 2 * orbV), hv = 1 - ev;
       trk.visible = ev > .01; root.visible = hv > .01;
       if (trk.visible) { const ts = Math.max(.35, halfW * 1.3 / 7.5) * (.55 + .45 * ev); trk.scale.setScalar(ts); trk.position.set(0, -halfH * .06 - (1 - ev) * halfH * 1.3, -2); trk.rotation.z = .16 + (1 - ev) * .9;
-        tn.forEach(n => { n.u = (n.u + dt * (.022 + energy * .05)) % 1; const p = stad(n.u); n.m.position.set(p.x, p.y, TD + .06); n.m.rotation.z = 0; n.m.scale.setScalar(.8 + .2 * Math.sin(t * 2 + n.u * 9)); }); }
+        tn.forEach(n => { n.u = (n.u + dt * (.022 + energy * .05)) % 1; const p = stad(n.u); n.m.position.set(p.x, p.y, TD + .06); n.m.rotation.z = 0; n.m.scale.setScalar(.95); }); }
       g.rotation.y += dt * (.14 + energy * 1.8) + (shown - lastShown) * 5; lastShown = shown;
       const s = Math.min(halfW * 1.25 / 5.7, halfH / 3.5); root.scale.setScalar(Math.max(.5, s) * Math.max(.001, hv)); root.rotation.z = ev * -.6; root.position.y = -halfH * .12;
       g.position.y = -TURNS * PITCH / 2;

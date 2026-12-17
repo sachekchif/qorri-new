@@ -1168,3 +1168,83 @@ html[data-skin=stage] .pass-head .route i{flex:1}
 /* v19: Stage field labels start from the left too */
 html[data-skin=stage] .field,html[data-skin=stage] .field label,html[data-skin=stage] .field .err,html[data-skin=stage] .input.fl label{display:block;text-align:left!important}
 html[data-skin=stage] .field .input{text-align:left}
+
+/* v20: amount boxes size to their text (mirror span) so the number always shows */
+.amt{display:contents}.amt .ghost{display:none}
+html[data-skin=stage] .amt{display:inline-grid;order:2;min-width:0}
+html[data-skin=stage] .amt>*{grid-area:1/1;min-width:0}
+html[data-skin=stage] .amt .ghost{display:block;visibility:hidden;white-space:pre;font:600 36px var(--num);padding:0 2px;pointer-events:none;overflow:hidden}
+html[data-skin=stage] .amt input{width:100%!important;flex:none!important;padding:0 2px!important;text-align:right!important;order:0}
+@media (max-width:640px){html[data-skin=stage] .amt .ghost{font-size:32px}}
+html[data-skin=stage] .amt{flex:none!important;min-width:auto!important}
+html[data-skin=stage] .amt>*{min-width:auto!important}
+html[data-skin=stage] .amt .ghost{overflow:visible!important}
+html[data-skin=stage] #cny,html[data-skin=stage] #ngn{width:100%!important;min-width:0!important;flex:none!important}
+html[data-skin=stage] #cny,html[data-skin=stage] #ngn{width:0!important;min-width:100%!important}
+
+/* ===== v21 ===== */
+/* buttons really shrink to a circle while they spin */
+.btn.is-loading,.btn.is-done{min-width:0!important}
+/* off state: a flat grey button, never blue */
+html[data-skin] .btn.primary:disabled:not(.is-loading):not(.is-done),html[data-skin] #next:disabled:not(.is-loading):not(.is-done),html[data-skin] #lock:disabled:not(.is-loading):not(.is-done){background:#dde0ee!important;color:#8e94ad!important;box-shadow:none!important;opacity:1!important;cursor:default!important;border-color:transparent!important}
+html[data-skin] .btn.primary:disabled:not(.is-loading):not(.is-done) > svg:last-child,html[data-skin] #next:disabled:not(.is-loading):not(.is-done) > svg:last-child{background:#f4f5fb!important;color:#a9aec4!important;box-shadow:none!important}
+html[data-skin=desk] .btn.primary:disabled:not(.is-loading):not(.is-done),html[data-skin=desk] #next:disabled:not(.is-loading):not(.is-done){background:#2a3042!important;color:#7c84a0!important}
+html[data-skin=desk] .btn.primary:disabled:not(.is-loading):not(.is-done) > svg:last-child{background:#1a1f2d!important;color:#6a728c!important}
+.slide.disabled{filter:grayscale(1);opacity:.7}
+/* limit tier list: left-aligned; "You" tag is a green gradient with white text */
+html[data-skin=stage] .ladder,html[data-skin=stage] .ladder *{text-align:left!important}
+html[data-skin=stage] .ladder .rhead{justify-content:flex-start!important}
+html[data-skin=stage] .ladder .rmore{justify-items:start}
+.rung .chip.ok{background:linear-gradient(135deg,#3bd391,#12935f)!important;color:#fff!important;border:0!important;font-weight:700}
+/* iPhone: 16px text in fields stops the page zooming in on focus */
+@media (max-width:640px){
+  input:not(#cny):not(#ngn):not([type=checkbox]):not([type=file]),textarea,select{font-size:16px!important}
+  html[data-skin=orbit] .view[data-view=quote] h1{text-align:left!important}
+  html[data-skin=orbit] #gl{transform:translateY(200px)}
+}
+
+/* v22: Orbit on a computer — the recipient step spreads over two columns so the page never scrolls */
+@media (min-width:861px){
+  html[data-skin=orbit][data-view=recipient] .card{width:min(900px,100%)!important;padding:22px 28px 22px!important}
+  html[data-skin=orbit] .view[data-view=recipient]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;row-gap:0;align-items:start;grid-auto-flow:row}
+  html[data-skin=orbit] .view[data-view=recipient] .stephead,html[data-skin=orbit] .view[data-view=recipient] .segs,html[data-skin=orbit] .view[data-view=recipient] h1,html[data-skin=orbit] .view[data-view=recipient] .sub{grid-column:1/-1}
+  html[data-skin=orbit] .view[data-view=recipient] h1{margin:4px 0 2px;font-size:24px}
+  html[data-skin=orbit] .view[data-view=recipient] .sub{display:none}
+  html[data-skin=orbit] .view[data-view=recipient] .field{grid-column:1;grid-row:4}
+  html[data-skin=orbit] .view[data-view=recipient] .rcard{grid-column:1;grid-row:5;margin:12px 0 0}
+  html[data-skin=orbit] .view[data-view=recipient] .two{grid-column:2;grid-row:4;margin:0}
+  html[data-skin=orbit] .view[data-view=recipient] .prefs{grid-column:2;grid-row:5;margin:10px 0 0}
+  html[data-skin=orbit] .view[data-view=recipient] .fine:last-of-type{grid-column:1;grid-row:6;margin:8px 0 0}
+  html[data-skin=orbit] .view[data-view=recipient] #next{grid-column:2;grid-row:6;margin:8px 0 0}
+  html[data-skin=orbit] .view[data-view=recipient] .reason{grid-column:2;grid-row:7;margin:6px 0 0}
+}
+
+/* v22b: Orbit on a computer — review and pay also spread over two columns */
+@media (min-width:861px){
+  html[data-skin=orbit] .orbit-main{padding-bottom:84px!important}
+  html[data-skin=orbit][data-view=review] .card,html[data-skin=orbit][data-view=pay] .card{width:min(900px,100%)!important;padding:22px 28px 22px!important}
+  html[data-skin=orbit] .view[data-view=review]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;row-gap:0;align-items:start}
+  html[data-skin=orbit] .view[data-view=review] .stephead,html[data-skin=orbit] .view[data-view=review] .segs,html[data-skin=orbit] .view[data-view=review] h1,html[data-skin=orbit] .view[data-view=review] .sub{grid-column:1/-1}
+  html[data-skin=orbit] .view[data-view=review] h1{margin:4px 0 2px;font-size:24px}
+  html[data-skin=orbit] .view[data-view=review] .sub{display:none}
+  html[data-skin=orbit] .view[data-view=review] .sum2{grid-column:1;grid-row:4/span 3;margin:8px 0 0}
+  html[data-skin=orbit] .view[data-view=review] .field{grid-column:2;grid-row:4;margin:8px 0 0}
+  html[data-skin=orbit] .view[data-view=review] .check{grid-column:2;grid-row:5;margin:10px 0 0}
+  html[data-skin=orbit] .view[data-view=review] .slide{grid-column:2;grid-row:6;margin:12px 0 0}
+  html[data-skin=orbit] .view[data-view=review] #lock{grid-column:2;grid-row:6}
+  html[data-skin=orbit] .view[data-view=review] .reason{grid-column:2;grid-row:7;margin:6px 0 0}
+  html[data-skin=orbit] .view[data-view=review] #startover{grid-column:2;grid-row:8;margin:4px 0 0}
+  /* pay */
+  html[data-skin=orbit] .view[data-view=pay] h1{margin:4px 0 0;font-size:24px}
+  html[data-skin=orbit] .view[data-view=pay] .sub{display:none}
+  html[data-skin=orbit] .view[data-view=pay] .payamt{margin:0 0 6px;font-size:30px}
+  html[data-skin=orbit] #pay-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;align-items:start}
+  html[data-skin=orbit] #pay-body .copylist{grid-column:1;grid-row:1/span 4}
+  html[data-skin=orbit] #pay-body .timer{grid-column:2;grid-row:1;margin:0}
+  html[data-skin=orbit] #pay-body .note{grid-column:2;grid-row:2;margin:10px 0 0}
+  html[data-skin=orbit] #pay-body #sent{grid-column:2;grid-row:3;margin:12px 0 0}
+  html[data-skin=orbit] #pay-body .btn.ghost{grid-column:2;grid-row:4;margin:4px 0 0}
+  html[data-skin=orbit] #pay-body .sk-wrap{grid-column:1/-1}
+}
+@media (min-width:861px){html[data-skin=orbit] .orbit-main{padding-bottom:52px!important}}
+html[data-skin=stage]{--surface2:#f3f4fb}

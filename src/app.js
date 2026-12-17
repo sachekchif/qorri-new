@@ -297,9 +297,9 @@ VIEWS.quote = {
     <h1>How much should they receive?</h1>
     <button class="limit-pill" data-go="limits"><span class="tico">${TIER_ICO[S.tier]}</span><span>${t.name} · ${t.day === Infinity ? 'No limit' : fmtC(t.day) + ' a day'}</span>${ICON.right}</button>
     <div class="pair">
-      <div class="acard"><label for="cny">They receive <em>${ALI} to Alipay</em></label><div class="arow"><span class="sym">¥</span><input id="cny" inputmode="decimal" autocomplete="off" value="${S.cny}" aria-describedby="limit-note"><span class="cur-pill">${flag('cn')}<b>CNY</b><small>Chinese yuan</small></span></div><div class="mm"><span>Min ¥1 <i class="dn">▾</i> · Max ${TIERS[S.tier].day === Infinity ? 'No limit' : fmtC(TIERS[S.tier].day)} <i class="up">▴</i></span><b id="usdc">$${nf.format((S.cny || 0) * .138)}</b></div></div>
+      <div class="acard"><label for="cny">They receive <em>${ALI} to Alipay</em></label><div class="arow"><span class="sym">¥</span><span class="amt"><i class="ghost" aria-hidden="true"></i><input id="cny" inputmode="decimal" autocomplete="off" value="${S.cny}" aria-describedby="limit-note"></span><span class="cur-pill">${flag('cn')}<b>CNY</b><small>Chinese yuan</small></span></div><div class="mm"><span>Min ¥1 <i class="dn">▾</i> · Max ${TIERS[S.tier].day === Infinity ? 'No limit' : fmtC(TIERS[S.tier].day)} <i class="up">▴</i></span><b id="usdc">$${nf.format((S.cny || 0) * .138)}</b></div></div>
       <div class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V5M3.5 8.5 7 5l3.5 3.5M17 4v15M13.5 15.5 17 19l3.5-3.5"/></svg></div>
-      <div class="acard pay"><label for="ngn">You send <em>· by bank transfer</em></label><div class="arow"><span class="sym">₦</span><input id="ngn" inputmode="decimal" autocomplete="off" value="${nf.format(q.total)}"><span class="cur-pill">${flag('ng')}<b>NGN</b><small>Nigerian naira</small></span></div><div class="mm"><span>Min ${fmtN(quoteFor(1).total)} <i class="dn">▾</i> · Max ${TIERS[S.tier].day === Infinity ? 'No limit' : fmtN(quoteFor(TIERS[S.tier].day).total)} <i class="up">▴</i></span><b id="usdn">$${nf.format(q.total * .138 / RATE)}</b></div></div>
+      <div class="acard pay"><label for="ngn">You send <em>· by bank transfer</em></label><div class="arow"><span class="sym">₦</span><span class="amt"><i class="ghost" aria-hidden="true"></i><input id="ngn" inputmode="decimal" autocomplete="off" value="${nf.format(q.total)}"></span><span class="cur-pill">${flag('ng')}<b>NGN</b><small>Nigerian naira</small></span></div><div class="mm"><span>Min ${fmtN(quoteFor(1).total)} <i class="dn">▾</i> · Max ${TIERS[S.tier].day === Infinity ? 'No limit' : fmtN(quoteFor(TIERS[S.tier].day).total)} <i class="up">▴</i></span><b id="usdn">$${nf.format(q.total * .138 / RATE)}</b></div></div>
     </div>
     <div class="dest">${ALI}<div><small>Delivered to</small><b>Their Alipay account</b></div></div>
     <dl class="rows"><div><dt>Live rate <span class="live" title="Sample rate"></span></dt><dd>1 CNY = ${fmtN(RATE)}</dd></div><div><dt>Fee</dt><dd id="fee">${fmtN(q.fee)}</dd></div><div><dt>Rate is held</dt><dd>15 minutes once you continue</dd></div></dl>
@@ -336,8 +336,7 @@ VIEWS.quote = {
     $('#upd', r).addEventListener('click', e => { const b = e.currentTarget; b.classList.remove('turning'); void b.offsetWidth; b.classList.add('turning'); gl3d().pulse(.7); toast('Rate refreshed · 1 CNY = ' + fmtN(RATE)); });
     inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !next.disabled) next.click(); });
     next.addEventListener('click', async () => { if (busy) return; await morph(next, 650); go('recipient'); });
-    const mctx = document.createElement('canvas').getContext('2d');
-    const fitW = el => { const cs = getComputedStyle(el); mctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; el.style.setProperty('--w', Math.ceil(mctx.measureText(el.value || '0').width) + 3 + 'px'); };
+    const fitW = el => { const g = el.previousElementSibling; if (g && g.classList.contains("ghost")) g.textContent = el.value || "0"; };
     (function loop() { if (!inp.isConnected) return; fitW(inp); fitW(ngn); requestAnimationFrame(loop); })();
     check();
   },

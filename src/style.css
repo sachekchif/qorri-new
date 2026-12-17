@@ -1345,3 +1345,12 @@ html[data-skin=desk] .ring .trk{stroke:rgba(255,255,255,.9)!important}
 .rcpt-actions .btn{justify-content:center!important;padding-left:18px!important;padding-right:18px!important;gap:10px}
 .rcpt-actions .btn.primary > svg:last-child{order:-1;width:20px!important;height:20px!important;padding:0!important;background:none!important;box-shadow:none!important;color:#fff!important}
 @media (max-width:520px){.rc-flow{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}.rc-side.to{padding:16px!important}}
+
+/* v28: laptop screens — the top bar stays put; Desk single pages scroll inside their card */
+@media (min-width:1000px){
+  html[data-skin=stage] .topbar,html[data-skin=orbit] .topbar{position:fixed!important;top:0;left:0;right:0;z-index:50}
+  html.scrolled[data-skin=orbit] .topbar{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(13,19,48,.06)}
+  html.scrolled[data-skin=stage] .topbar{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(13,19,48,.06)}
+  html[data-skin=desk] .desk-main.single{flex:1;min-height:0;align-items:stretch;padding-bottom:40px}
+  html[data-skin=desk] .desk-main.single .desk-card{max-height:100%;overflow-y:auto}
+}

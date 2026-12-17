@@ -12,3 +12,4 @@ await Promise.all([
 
 await import('./scene3d.js');
 await import('./app.js');
+addEventListener('scroll', () => document.documentElement.classList.toggle('scrolled', scrollY > 8), { passive: true });

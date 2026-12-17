@@ -1248,3 +1248,28 @@ html[data-skin=stage] .ladder .rmore{justify-items:start}
 }
 @media (min-width:861px){html[data-skin=orbit] .orbit-main{padding-bottom:52px!important}}
 html[data-skin=stage]{--surface2:#f3f4fb}
+
+/* ===== v23: menu with icons — white pill + blue active on computers, icon-only tab bar on phones ===== */
+.topbar nav[aria-label=Main]{background:#fff;padding:4px;border-radius:999px;gap:2px;box-shadow:0 8px 22px -14px rgba(20,30,90,.45);border:1px solid rgba(20,30,90,.06)}
+.topbar nav .navbtn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;font-size:14px;font-weight:600;color:#6d7390;background:none}
+.topbar nav .navbtn svg{width:17px;height:17px;flex:none}
+.topbar nav .navbtn:hover{color:#1d4ff0;background:#eef2ff}
+.topbar nav .navbtn[aria-current],.topbar nav .navbtn[aria-current]:hover{background:linear-gradient(#3a6cf6,#1d4ff0)!important;color:#fff!important;font-weight:600;box-shadow:0 6px 14px -8px rgba(29,79,240,.6)}
+.topbar nav .navbtn[aria-current]::after{display:none!important}
+html[data-skin=desk] .topbar nav[aria-label=Main]{background:#171b27;border-color:#262c3d;box-shadow:none}
+html[data-skin=desk] .topbar nav .navbtn{color:#98a0b8}
+html[data-skin=desk] .topbar nav .navbtn:hover{background:#232838;color:#fff}
+@media (max-width:640px){
+  .topbar nav[aria-label=Main]{padding:8px 10px!important;border-radius:26px!important;justify-content:space-around}
+  .topbar nav .navbtn{flex:0 0 auto!important;width:62px;height:46px;padding:0!important;justify-content:center;border-radius:16px!important;color:#9aa0b8}
+  .topbar nav .navbtn span{display:none}
+  .topbar nav .navbtn svg{width:23px;height:23px}
+  .topbar nav .navbtn:hover{background:none;color:#9aa0b8}
+  .topbar nav .navbtn[aria-current],.topbar nav .navbtn[aria-current]:hover{background:linear-gradient(160deg,#2f62f4,#0f35b8)!important;color:#fff!important;box-shadow:0 8px 16px -8px rgba(15,53,184,.7)}
+  html[data-skin=desk] .topbar nav[aria-label=Main]{background:rgba(23,27,39,.95)}
+  html[data-skin=desk] .topbar nav .navbtn{color:#7c84a0}
+}
+/* the swap knob: the arrows sit dead centre in the circle */
+.knob{display:grid!important;place-items:center;padding:0!important;line-height:0!important}
+.knob svg{display:block!important;margin:0!important}
+.knob::before,.knob::after{position:absolute!important}

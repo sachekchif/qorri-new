@@ -896,3 +896,112 @@ html[data-skin=desk] .desk-left .chart-head small{font-size:14px}
   html[data-skin=desk] .desk-main:not(.single){flex:1;min-height:0;align-items:stretch;padding-bottom:84px}
   html[data-skin=desk] .desk-card{max-height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#30364a transparent}
 }
+
+/* =====================================================================
+   v12  STAGE: flat and centred (no cards) on every screen size
+   ===================================================================== */
+html[data-skin=stage] .panel-inner{text-align:center}
+html[data-skin=stage] .stephead{position:relative;display:flex;justify-content:center;align-items:center;margin:0 0 10px;min-height:32px}
+html[data-skin=stage] .stephead .backbtn{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+html[data-skin=stage] .stephead .stepnote,html[data-skin=stage] .stephead span:not(.backbtn){text-align:center}
+html[data-skin=stage] .segs{justify-content:center;margin:0 auto 18px;max-width:240px}
+html[data-skin=stage] .ratebar{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;justify-content:center!important;gap:18px;margin:6px 0 14px!important}
+html[data-skin=stage] .limit-pill{background:none!important;border:0!important;box-shadow:none!important;justify-content:center;margin:0 auto 6px;padding:2px 0}
+html[data-skin=stage] .pair{gap:0;position:relative}
+html[data-skin=stage] .acard{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:14px 2px 10px!important;text-align:left}
+html[data-skin=stage] .acard.pay{border-bottom:1px solid #e7e9f3!important}
+html[data-skin=stage] .acard label{font-size:12.5px;font-weight:600;color:#1a1d33}
+html[data-skin=stage] .arow{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+html[data-skin=stage] .arow .sym{display:none}
+html[data-skin=stage] #cny,html[data-skin=stage] #ngn{border:0!important;text-align:right;font-size:36px!important;min-width:0;flex:1;background:none}
+html[data-skin=stage] .cur-pill{background:none!important;border:0!important;padding:0!important;display:flex;align-items:center;gap:10px}
+html[data-skin=stage] .cur-pill small{display:none}
+html[data-skin=stage] .mm{justify-content:flex-start;gap:8px}
+html[data-skin=stage] .knob{margin:-18px auto;background:#fff;border:1.5px solid #e1e5f3;box-shadow:0 0 0 6px #fff;width:40px;height:40px}
+html[data-skin=stage] .dest{background:none!important;border:0!important;box-shadow:none!important;justify-content:center;padding:0;margin:20px 0 4px}
+html[data-skin=stage] .rows{background:none!important;box-shadow:none!important;padding:0!important;margin-top:8px}
+html[data-skin=stage] .rows div{justify-content:space-between;border-color:#eef0f7}
+html[data-skin=stage] .updline{text-align:center}
+html[data-skin=stage] #next{background:#0b0d14;color:#fff;margin-top:16px}
+html[data-skin=stage] #next > svg:last-child{background:#fff;color:#0b0d14}
+html[data-skin=stage] .view h1,html[data-skin=stage] .view .sub{text-align:center}
+html[data-skin=stage] .view[data-view=quote] h1{display:block;font-size:30px;margin:0 0 12px}
+
+/* =====================================================================
+   v12  PHONES (up to 640px): real mobile layouts for all three looks
+   ===================================================================== */
+@media (max-width:640px){
+  html,body{overflow-x:hidden}
+  #app{zoom:1}.shell{overflow-x:clip}
+  /* top bar: just the logo; the menu becomes a bottom tab bar */
+  .topbar{padding:14px 18px;justify-content:flex-start}
+  .topbar .badge{display:none}
+  .topbar nav[aria-label=Main]{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;justify-content:space-around;padding:8px 6px;border-radius:22px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);box-shadow:0 14px 40px -12px rgba(20,30,90,.35);border:1px solid rgba(255,255,255,.9)}
+  .topbar nav .navbtn{flex:1;padding:10px 4px;font-size:12px;font-weight:600;border-radius:14px;color:#6d7390;background:none}
+  .topbar nav .navbtn.on,.topbar nav .navbtn[aria-current=page]{color:#1d4ff0;background:#eef2ff}
+  html[data-skin=desk] .topbar nav[aria-label=Main]{background:rgba(20,23,33,.92);border-color:#252a38}
+  html[data-skin=desk] .topbar nav .navbtn{color:#98a0b8}html[data-skin=desk] .topbar nav .navbtn.on{background:#232838;color:#fff}
+  /* look switcher: small pill in the top-right corner */
+  #switcher{top:12px;right:12px;bottom:auto;left:auto;transform:none;padding:4px;gap:0;zoom:1}
+  #switcher button{font-size:0;padding:7px 10px}#switcher button b{font-size:12.5px}
+  #switcher .sep,#switcher .reset{display:none}
+  #toasts{bottom:92px}
+  .shell{padding-bottom:96px}
+
+  /* ---------- ORBIT: light swap-app look ---------- */
+  html[data-skin=orbit],html[data-skin=orbit] body{background:linear-gradient(180deg,#dcd9f7 0%,#ecebfb 40%,#f7f6ff 100%)!important}
+  html[data-skin=orbit] #gl{display:none}
+  html[data-skin=orbit] .orbit-title{display:none}
+  html[data-skin=orbit] .orbit-main{display:block;padding:0 16px;min-height:0}
+  html[data-skin=orbit] .card,html[data-skin=orbit] .card.calc,html[data-skin=orbit] .card.wide{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;display:block!important}
+  html[data-skin=orbit] .view h1{display:block!important;text-align:center;font-size:20px;margin:6px 0 16px;color:#10142b;letter-spacing:-.01em}
+  html[data-skin=orbit] .ratebar{background:none!important;box-shadow:none!important;padding:0!important;justify-content:center!important;gap:16px;margin:0 0 12px!important}
+  html[data-skin=orbit] .limit-pill{margin:0 auto 14px;background:rgba(255,255,255,.7);border:0}
+  html[data-skin=orbit] .pair{display:flex!important;flex-direction:column;gap:0}
+  html[data-skin=orbit] .acard{background:#fff!important;border:0!important;border-radius:26px!important;padding:16px 18px 14px!important;box-shadow:0 12px 30px -16px rgba(40,40,120,.3)!important;width:auto}
+  html[data-skin=orbit] .acard label{font-size:12.5px;font-weight:600;color:#6d7390}
+  html[data-skin=orbit] .arow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+  html[data-skin=orbit] .arow .sym{display:none}
+  html[data-skin=orbit] #cny,html[data-skin=orbit] #ngn{border:0!important;font-size:34px!important;font-weight:600;flex:1;min-width:0;background:none;text-align:left}
+  html[data-skin=orbit] .cur-pill{display:flex!important;align-items:center;gap:8px;background:#f3f4fb!important;border:0!important;border-radius:999px;padding:6px 10px 6px 12px!important;flex:none}
+  html[data-skin=orbit] .cur-pill small{display:none}
+  html[data-skin=orbit] .cur-pill .flag{width:30px;height:30px}
+  html[data-skin=orbit] .knob{position:relative!important;margin:-16px auto!important;width:44px!important;height:44px!important;background:#fff!important;border:0!important;color:#10142b!important;box-shadow:0 0 0 6px #eeedfb,0 8px 20px -8px rgba(30,30,100,.4)!important;z-index:3}
+  html[data-skin=orbit] .knob svg{transform:none!important}
+  html[data-skin=orbit] .dest{background:#fff!important;border:0!important;border-radius:20px!important;margin:14px 0 0;box-shadow:0 10px 26px -16px rgba(40,40,120,.3)}
+  html[data-skin=orbit] .rows{background:none!important;box-shadow:none!important;padding:0 4px!important;margin-top:12px;display:block!important}
+  html[data-skin=orbit] .rows div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(20,30,90,.07);font-size:13.5px;color:#10142b}
+  html[data-skin=orbit] .updline{text-align:center;font-size:11.5px}
+  html[data-skin=orbit] #next{position:relative;width:100%;height:64px;border-radius:999px;background:#0b0d14!important;color:#fff!important;justify-content:center;padding:0 24px 0 72px!important;margin-top:16px;box-shadow:0 18px 30px -16px rgba(11,13,20,.7)!important;grid-column:auto!important;justify-self:stretch!important}
+  html[data-skin=orbit] #next > svg:last-child{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:48px;height:48px;padding:14px;box-sizing:border-box;border-radius:50%;background:#fff;color:#0b0d14}
+  /* the other flow screens in Orbit sit on one white card on phones */
+  html[data-skin=orbit] .view:not([data-view=quote]){background:#fff;border-radius:28px;padding:18px;box-shadow:0 12px 30px -16px rgba(40,40,120,.3)}
+
+  /* ---------- STAGE: art on top, flat centred panel below ---------- */
+  html[data-skin=stage] .stage-art{position:relative!important;height:250px!important;min-height:0}
+  html[data-skin=stage] .art-copy{left:20px;top:64px}
+  html[data-skin=stage] .art-copy p{display:none}
+  html[data-skin=stage] .art-copy h2{font-size:26px!important}
+  html[data-skin=stage] .stage-panel{display:block;border-radius:30px 30px 0 0;margin-top:-30px;padding:26px 0 30px!important;min-height:0!important;box-shadow:0 -20px 50px -30px rgba(40,40,120,.4)}
+  html[data-skin=stage] .panel-inner{width:calc(100% - 40px)!important}
+  html[data-skin=stage] #cny,html[data-skin=stage] #ngn{font-size:32px!important}
+
+  /* ---------- DESK: stacked, chart above the card ---------- */
+  html[data-skin=desk],html[data-skin=desk] body{overflow:auto!important;height:auto!important}
+  html[data-skin=desk] .shell.desk{height:auto!important;display:block}
+  html[data-skin=desk] .desk-main:not(.single){display:block;padding:0 14px!important}
+  html[data-skin=desk] .desk-left{padding:4px 2px 14px!important}
+  html[data-skin=desk] .desk-left .chart-head b{font-size:38px!important}
+  html[data-skin=desk] .chart-wrap svg{min-height:0!important;height:190px}
+  html[data-skin=desk] .desk-card,html[data-skin=desk][data-view=quote] .desk-card{max-height:none!important;overflow:visible!important;padding:14px!important;border-radius:26px!important}
+  html[data-skin=desk] #cny,html[data-skin=desk] #ngn{font-size:32px!important}
+  html[data-skin=desk] #next{height:56px}
+}
+@media (max-width:640px){html[data-skin=orbit] .topbar .logo,html[data-skin=orbit] .topbar .logo span{color:#10142b!important}html[data-skin=orbit] body::before,html[data-skin=orbit] body::after{display:none}}
+@media (max-width:640px){html[data-skin=stage] .shell.stage{display:block!important;grid-template-columns:minmax(0,1fr)!important}html[data-skin=stage] .stage-panel,html[data-skin=stage] .panel-inner{min-width:0;width:auto}html[data-skin=stage] .panel-inner{margin:0 20px!important}}
+@media (max-width:640px){html[data-skin=desk] #cny,html[data-skin=desk] #ngn{font-size:28px!important;min-width:0}html[data-skin=desk] .cur-pill small{display:none}html[data-skin=desk] .cur-pill{padding:5px 6px 5px 12px!important}html[data-skin=desk] .arow{gap:8px}html[data-skin=desk] .desk-left .chart-head small{font-size:12px}}
+html[data-skin=stage] .scanbox{background:none!important;box-shadow:none!important;border:1.5px dashed #cdd3ea!important}
+html[data-skin=stage] .prefs{background:none!important;border:0!important;box-shadow:none!important;padding:6px 0!important;text-align:center}
+html[data-skin=stage] .prefs .chips,html[data-skin=stage] .prefs [class*=chip]{justify-content:center}
+html[data-skin=stage] .input.fl{background:none!important;border:0!important;border-bottom:1.5px solid #dfe3f1!important;border-radius:0!important;box-shadow:none!important}
+html[data-skin=stage] .fine{text-align:center}

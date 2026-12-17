@@ -1,0 +1,5 @@
+<!doctype html><body style="margin:0;background:#222;display:grid;grid-template-columns:repeat(4,300px);gap:3px"><script>
+const v=document.createElement('video');v.src='/stage-ref.mp4';v.muted=true;v.preload='auto';
+const T=[];for(let t=.9;t<3.7;t+=.25)T.push(t);
+v.onloadeddata=async()=>{for(const t of T){v.currentTime=t;await new Promise(r=>v.onseeked=r);const c=document.createElement('canvas');c.width=300;c.height=250;c.getContext('2d').drawImage(v,60,110,290,240,0,0,300,250);document.body.appendChild(c);}document.title='done'};
+</script>

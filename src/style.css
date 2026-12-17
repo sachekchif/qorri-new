@@ -1164,3 +1164,7 @@ html[data-skin=stage] input:not(#cny):not(#ngn):not([type=checkbox]):not([type=f
 html[data-skin=stage] .pass-head{display:flex!important;flex-direction:column-reverse!important;align-items:center!important;justify-content:center;gap:12px!important}
 html[data-skin=stage] .pass-head .route{flex:none!important;width:min(220px,70%);max-width:none!important;justify-content:center!important}
 html[data-skin=stage] .pass-head .route i{flex:1}
+
+/* v19: Stage field labels start from the left too */
+html[data-skin=stage] .field,html[data-skin=stage] .field label,html[data-skin=stage] .field .err,html[data-skin=stage] .input.fl label{display:block;text-align:left!important}
+html[data-skin=stage] .field .input{text-align:left}

@@ -81,7 +81,7 @@ const Scene3D = (() => {
   function buildOrbit(sc) {
     sc.add(new T.AmbientLight(0xffffff, .35)); const d = new T.DirectionalLight(0xffffff, .6); d.position.set(-4, 7, 6); sc.add(d);
     const root = new T.Group(); sc.add(root); const g = new T.Group(); root.add(g);
-    const LIME = 0x1d4ff0, INK = 0x0d0f0b, WHITE = 0xf4f6ee, TURNS = 2.3, PITCH = 1.7, R1 = 3.5, H1 = 1.15, SEG = 260;
+    const LIME = 0x1a3fb8, INK = 0x0d0f0b, WHITE = 0xf4f6ee, TURNS = 2.3, PITCH = 1.7, R1 = 3.5, H1 = 1.15, SEG = 260;
     // big lime ribbon: lime outside, dark inside, white lip on top
     const gBig = helixGeo(R1, H1, PITCH, TURNS, 0, SEG);
     g.add(new T.Mesh(gBig, toon(LIME)), new T.Mesh(gBig, toon(INK, T.BackSide)), new T.Mesh(helixGeo(R1 + .012, .09, PITCH, TURNS, 0, SEG, H1 - .09), toon(WHITE, T.DoubleSide)));
@@ -104,7 +104,7 @@ const Scene3D = (() => {
     const stadium = (w, h, path) => { const r = h / 2, L = w - h; path.moveTo(-L / 2, -r); path.lineTo(L / 2, -r); path.absarc(L / 2, 0, r, -Math.PI / 2, Math.PI / 2, false); path.lineTo(-L / 2, r); path.absarc(-L / 2, 0, r, Math.PI / 2, Math.PI * 1.5, false); return path; };
     const ring = stadium(OW, OH, new T.Shape()); ring.holes.push(stadium(OW - BT * 2, OH - BT * 2, new T.Path()));
     const tg = new T.ExtrudeGeometry(ring, { depth: TD, bevelEnabled: false, curveSegments: 48 });
-    trk.add(new T.Mesh(tg, [toon(innerWidth <= 640 ? 0x1d4ff0 : 0x03060d), toon(0xdfe7ff)]));
+    trk.add(new T.Mesh(tg, [toon(0x03060d), toon(0xdfe7ff)]));
     const wc = OW - BT, hc = OH - BT;
     const stad = u => { const r = hc / 2, L = wc - hc, P = 2 * L + 2 * Math.PI * r; let q = (((u % 1) + 1) % 1) * P;
       if (q < L) return { x: -L / 2 + q, y: r, nx: 0, ny: 1 }; q -= L;
@@ -112,7 +112,7 @@ const Scene3D = (() => {
       if (q < L) return { x: L / 2 - q, y: -r, nx: 0, ny: -1 }; q -= L;
       const a = -Math.PI / 2 - q / r; return { x: -L / 2 + Math.cos(a) * r, y: Math.sin(a) * r, nx: Math.cos(a), ny: Math.sin(a) }; };
     const dv = []; for (let k = 0; k < 44; k++) { const p = stad(k / 44), h = BT * .46; dv.push(p.x - p.nx * h, p.y - p.ny * h, TD + .02, p.x + p.nx * h, p.y + p.ny * h, TD + .02); }
-    const dgeo = new T.BufferGeometry(); dgeo.setAttribute('position', new T.Float32BufferAttribute(dv, 3)); trk.add(new T.LineSegments(dgeo, new T.LineBasicMaterial({ color: 0x3a6cf6 })));
+    const dgeo = new T.BufferGeometry(); dgeo.setAttribute('position', new T.Float32BufferAttribute(dv, 3)); trk.add(new T.LineSegments(dgeo, new T.LineBasicMaterial({ color: 0x2447c4 })));
     const tn = [];
     for (let i = 0; i < 8; i++) { const sym = i % 2 ? '¥' : '₦', m = new T.Mesh(new T.PlaneGeometry(1.35, .75), new T.MeshBasicMaterial({ map: noteTex(sym, i % 3 === 0), side: T.DoubleSide, transparent: true })); trk.add(m); tn.push({ m, u: i / 8 }); }
     trk.rotation.set(-.98, 0, .16); trk.visible = false;

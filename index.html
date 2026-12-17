@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="stage" data-kind="flow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qorri – three design samples</title>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="app"></div>
+
+<div id="switcher" role="tablist" aria-label="Design option">
+  <span class="ind" aria-hidden="true"></span>
+  <button role="tab" data-skin="orbit" title="Centred card, flag coins circling it"><b>A</b> Orbit</button>
+  <button role="tab" data-skin="stage" title="Split screen with a chrome ribbon and tumbling coins"><b>B</b> Stage</button>
+  <button role="tab" data-skin="desk" title="Light desk, one soft card"><b>C</b> Desk</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button class="reset" data-reset title="Restart the sample" aria-label="Restart the sample">↺</button>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -950,7 +950,7 @@ html[data-skin=stage] .view[data-view=quote] h1{display:block;font-size:30px;mar
 
   /* ---------- ORBIT: light swap-app look ---------- */
   html[data-skin=orbit],html[data-skin=orbit] body{background:linear-gradient(180deg,#dcd9f7 0%,#ecebfb 40%,#f7f6ff 100%)!important}
-  html[data-skin=orbit] #gl{display:none}
+  html[data-skin=orbit] #gl{display:block!important;opacity:.95}
   html[data-skin=orbit] .orbit-title{display:none}
   html[data-skin=orbit] .orbit-main{display:block;padding:0 16px;min-height:0}
   html[data-skin=orbit] .card,html[data-skin=orbit] .card.calc,html[data-skin=orbit] .card.wide{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;display:block!important}

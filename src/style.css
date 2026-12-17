@@ -1076,3 +1076,18 @@ html[data-skin=stage] .st-ico{display:flex;justify-content:center}
 }
 .tag,.tag.sm,html[data-skin] .tag{padding:7px 14px 7px 9px!important;gap:7px!important}
 html[data-skin] .ring .arc{stroke:#1d4ff0!important}html[data-skin] .ring .arc.low{stroke:var(--bad)!important}html[data-skin] .ring .trk{stroke:rgba(29,79,240,.14)}
+
+/* v15: Stage on phones — the white panel fills the whole bottom, no shadow, no gap */
+@media (max-width:640px){
+  html[data-skin=stage] .shell.stage{display:flex!important;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:0!important}
+  html[data-skin=stage] .stage-art{flex:none}
+  html[data-skin=stage] .stage-panel{flex:1 1 auto;box-shadow:none!important;background:#fff!important;padding:26px 0 110px!important}
+}
+
+/* v15: Desk on phones — the dark card is a bottom sheet that fills the rest of the screen */
+@media (max-width:640px){
+  html[data-skin=desk] .shell{padding-bottom:0!important}
+  html[data-skin=desk] .desk-main:not(.single){display:flex!important;flex-direction:column;padding:0!important;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px)}
+  html[data-skin=desk] .desk-left{padding:4px 16px 14px!important}
+  html[data-skin=desk] .desk-card,html[data-skin=desk][data-view=quote] .desk-card{flex:1 1 auto;border-radius:28px 28px 0 0!important;border:0!important;border-top:1px solid #252a38!important;box-shadow:none!important;padding:20px 16px 110px!important}
+}

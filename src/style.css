@@ -1395,3 +1395,14 @@ html[data-skin=desk] .topbar nav .navbtn[aria-current]{--ih:#1d4ff0}
 .spend.mini{padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin:12px 0 0}
 .spend.mini .sp-row b{font-size:17px}
 .spend,.spend small,.spend .sp-row{text-align:left!important;justify-content:flex-start}
+
+/* v30: phone tab bar — small floating pill, centred, tight padding, thin dividers */
+@media (max-width:640px){
+  .topbar nav[aria-label=Main]{left:50%!important;right:auto!important;width:auto!important;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;padding:5px 6px!important;gap:0!important;border-radius:999px!important;justify-content:center!important;box-shadow:0 10px 28px -12px rgba(20,30,90,.4)!important}
+  .topbar nav .navbtn{width:54px!important;height:42px!important;border-radius:999px!important}
+  .topbar nav .navbtn + .navbtn::before{content:'';position:absolute;left:0;top:50%;width:1px;height:18px;margin-top:-9px;background:rgba(20,30,90,.12)}
+  html[data-skin=desk] .topbar nav .navbtn + .navbtn::before{background:rgba(255,255,255,.14)}
+  .topbar nav .navbtn svg{width:22px!important;height:22px!important}
+  .topbar nav .navbtn[aria-current]::after{display:none!important}
+  .topbar nav .navbtn[aria-current] svg.on{width:23px!important;height:23px!important}
+}

@@ -170,7 +170,7 @@ const NAVI = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" s
 const NAVON = d => `<svg class="on" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">${d}</svg>`;
 const HAND = (d, w = 2) => `<path d="${d}" fill="none" stroke="var(--ih,#fff)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const NAVSOLID = {
-  quote: NAVON('<path d="M21.6 2.5 2.7 9.7a1 1 0 0 0 .05 1.9l7.3 2.4 2.4 7.3a1 1 0 0 0 1.9.05z"/>'),
+  quote: NAVON('<path d="M1.95 9.32c-.52-.17-.53-.46.01-.63L21.04 2.32c.53-.18.83.12.68.64l-5.45 19.08c-.15.53-.46.55-.68.05L12 14l6-8-8 6-8.05-2.69z"/>'),
   history: NAVON('<circle cx="12" cy="12" r="10"/>' + HAND('M12 6.8V12l3.6 2.1')),
   limits: NAVON('<path d="M12 3a10 10 0 0 0-8.6 15.1 1.6 1.6 0 0 0 1.4.9h14.4a1.6 1.6 0 0 0 1.4-.9A10 10 0 0 0 12 3z"/>' + HAND('M12 14.2l3.5-4.6', 2.2) + '<circle cx="12" cy="14.2" r="1.6" fill="var(--ih,#fff)"/>'),
   support: NAVON('<path d="M5 3h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7.6L7 20.6a.6.6 0 0 1-1-.5V17H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>' + HAND('M8 8.6h8M8 12h5')),

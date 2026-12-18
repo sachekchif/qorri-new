@@ -1406,3 +1406,15 @@ html[data-skin=desk] .topbar nav .navbtn[aria-current]{--ih:#1d4ff0}
   .topbar nav .navbtn[aria-current]::after{display:none!important}
   .topbar nav .navbtn[aria-current] svg.on{width:23px!important;height:23px!important}
 }
+
+/* v31: phone tab bar — solid icons in both states, soft shadow */
+@media (max-width:640px){
+  .topbar nav[aria-label=Main]{box-shadow:0 4px 14px -8px rgba(20,30,90,.22)!important;border:1px solid rgba(20,30,90,.08)!important;background:#fff!important}
+  .topbar nav .navbtn svg:not(.on){display:none!important}
+  .topbar nav .navbtn svg.on{display:block!important;width:23px!important;height:23px!important}
+  .topbar nav .navbtn{color:#aab0c6!important;--ih:#fff}
+  .topbar nav .navbtn[aria-current]{color:#1d4ff0!important}
+  html[data-skin=desk] .topbar nav[aria-label=Main]{background:#171b27!important;border-color:#262c3d!important;box-shadow:0 4px 14px -8px rgba(0,0,0,.5)!important}
+  html[data-skin=desk] .topbar nav .navbtn{color:#5d667f!important;--ih:#171b27}
+  html[data-skin=desk] .topbar nav .navbtn[aria-current]{color:#6f97ff!important}
+}

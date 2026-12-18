@@ -167,9 +167,17 @@ const layoutKey = () => S.skin + (S.skin === 'orbit' ? '' : '-' + kindOf(S.view)
 
 const inviteTag = (cls = '') => `<span class="tag ${cls}"><i class="m3"><svg class="mail3d" viewBox="0 0 44 36" aria-hidden="true"><defs><linearGradient id="mB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c3d3ff"/></linearGradient><linearGradient id="mF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7aa0ff"/><stop offset="1" stop-color="#1d4ff0"/></linearGradient><linearGradient id="mS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8efff"/><stop offset="1" stop-color="#9db8ff"/></linearGradient></defs><path d="M3 11Q22 5 41 12L41 30Q22 36 3 29Z" fill="#0c2a9a"/><path d="M3 8.5Q22 2.5 41 9.5L41 27.5Q22 33.5 3 26.5Z" fill="url(#mB)"/><path d="M3 26.5L16 15 8.5 21.5z" fill="url(#mS)"/><path d="M41 27.5L28 15.5 35.5 22z" fill="url(#mS)"/><path d="M3 9.5Q3 8.6 3.6 8.5Q22 2.5 41 9.5Q41 10.5 40.4 11L23.3 22.4Q22 23.2 20.7 22.4L3.6 11Q3 10.5 3 9.5z" fill="url(#mF)"/><path d="M6 8.2Q22 3.8 38 8.8" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></i>Invite only</span>`;
 const NAVI = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const NAVON = d => `<svg class="on" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">${d}</svg>`;
+const HAND = (d, w = 2) => `<path d="${d}" fill="none" stroke="var(--ih,#fff)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const NAVSOLID = {
+  quote: NAVON('<path d="M21.6 2.5 2.7 9.7a1 1 0 0 0 .05 1.9l7.3 2.4 2.4 7.3a1 1 0 0 0 1.9.05z"/>'),
+  history: NAVON('<circle cx="12" cy="12" r="10"/>' + HAND('M12 6.8V12l3.6 2.1')),
+  limits: NAVON('<path d="M12 3a10 10 0 0 0-8.6 15.1 1.6 1.6 0 0 0 1.4.9h14.4a1.6 1.6 0 0 0 1.4-.9A10 10 0 0 0 12 3z"/>' + HAND('M12 14.2l3.5-4.6', 2.2) + '<circle cx="12" cy="14.2" r="1.6" fill="var(--ih,#fff)"/>'),
+  support: NAVON('<path d="M5 3h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7.6L7 20.6a.6.6 0 0 1-1-.5V17H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>' + HAND('M8 8.6h8M8 12h5')),
+};
 const NAVICO = { quote: NAVI('<path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5z"/>'), history: NAVI('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'), limits: NAVI('<path d="M4.5 18a8.5 8.5 0 1 1 15 0"/><path d="M12 14l3.8-4.6"/><circle cx="12" cy="14" r="1.2"/>'), support: NAVI('<path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/><path d="M8.5 10h7"/>') };
 function topbar() {
-  const nav = S.signedIn ? `<nav aria-label="Main">${[['quote', 'Send'], ['history', 'History'], ['limits', 'Limits'], ['support', 'Support']].map(([v, t]) => `<button class="navbtn" data-go="${v}" data-nav="${v}" aria-label="${t}">${NAVICO[v]}<span>${t}</span></button>`).join('')}</nav>` : '';
+  const nav = S.signedIn ? `<nav aria-label="Main">${[['quote', 'Send'], ['history', 'History'], ['limits', 'Limits'], ['support', 'Support']].map(([v, t]) => `<button class="navbtn" data-go="${v}" data-nav="${v}" aria-label="${t}">${NAVICO[v]}${NAVSOLID[v]}<span>${t}</span></button>`).join('')}</nav>` : '';
   return `<header class="topbar"><button class="logo" data-go="${S.signedIn ? 'quote' : 'signin'}" aria-label="Qorri home">${ICON.logo}<span>qorri</span></button>${nav}<span class="badge">Design sample · made-up data</span></header>`;
 }
 function shell() {
@@ -308,6 +316,7 @@ VIEWS.quote = {
     <div class="dest">${ALI}<div><small>Delivered to</small><b>Their Alipay account</b></div></div>
     <dl class="rows"><div><dt>Live rate <span class="live" title="Sample rate"></span></dt><dd>1 CNY = ${fmtN(RATE)}</dd></div><div><dt>Fee</dt><dd id="fee">${fmtN(q.fee)}</dd></div><div><dt>Rate is held</dt><dd>15 minutes once you continue</dd></div></dl>
     <p class="updline">Last updated ${hhmm()} · rates refresh every 5 seconds in the live app</p>
+    ${TIERS[S.tier].day === Infinity ? '' : spendHtml(S.usedToday, TIERS[S.tier].day, Math.min(100, S.usedToday / TIERS[S.tier].day * 100), true)}
     <div id="limit-note" aria-live="polite"></div>
     <button class="btn primary block" id="next"><span>Continue</span>${ICON.right}</button><p class="reason" id="reason"></p>`;
   },
@@ -583,6 +592,7 @@ VIEWS.history = {
 
 /* ---------- limits ---------- */
 let prevUsedPct = 0;
+const spendHtml = (used, max, pct, mini = false) => `<div class="spend${mini ? ' mini' : ''}"><small>Daily spending limit</small><div class="sp-row"><b>${fmtC(used)}</b><span>used from ${fmtC(max)}</span></div><div class="bar"><i data-pct="${pct}" style="width:${mini ? pct : prevUsedPct}%"></i></div></div>`;
 function limHtml() {
   const t = TIERS[S.tier], used = S.usedToday, pct = t.day === Infinity ? 0 : Math.min(100, used / t.day * 100);
   const rungs = TIERS.map((x, i) => {
@@ -597,8 +607,8 @@ function limHtml() {
     if (cls === 'locked') more = `<p class="muted rlock">Available after ${TIERS[i - 1].name}</p>`;
     return `<li class="rung ${cls}" style="--i:${i}"><span class="node">${TIER_ICO[i]}${done ? `<i class="nchk">${ICON.check}</i>` : ''}</span><div class="rbody"><div class="rhead"><small class="tn">${x.name}</small>${tag}</div><b class="tbig">${big}</b><small class="eq">${eq}</small>${more}</div></li>`;
   }).join('');
-  return `<div class="hero-lim"><small>You can send up to</small><b class="hl">${t.day === Infinity ? 'No limit' : fmtC(t.day)}</b><span class="per">${S.tier === 0 ? 'per order and per day' : t.day === Infinity ? '' : 'per day'}${t.day === Infinity ? '' : ' · ≈ ' + fmtN(t.day * RATE)}</span></div>
-  ${t.day === Infinity ? '' : `<div class="meter"><div class="meter-top"><span>Used today</span><b>${fmtC(used)} of ${fmtC(t.day)}</b></div><div class="bar"><i data-pct="${pct}" style="width:${prevUsedPct}%"></i></div><small>Resets at midnight, Lagos time · in ${lagosLeft()}</small></div>`}
+  return `${t.day === Infinity ? `<div class="hero-lim"><small>You can send up to</small><b class="hl">No limit</b></div>` : ''}
+  ${t.day === Infinity ? '' : spendHtml(used, t.day, pct) + `<small class="muted" style="display:block;margin:-4px 0 6px">Resets at midnight, Lagos time · in ${lagosLeft()}</small>`}
   <ol class="ladder">${rungs}</ol>`;
 }
 function refreshLimits(climb) {

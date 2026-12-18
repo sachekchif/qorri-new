@@ -1354,3 +1354,44 @@ html[data-skin=desk] .ring .trk{stroke:rgba(255,255,255,.9)!important}
   html[data-skin=desk] .desk-main.single{flex:1;min-height:0;align-items:stretch;padding-bottom:40px}
   html[data-skin=desk] .desk-main.single .desk-card{max-height:100%;overflow-y:auto}
 }
+
+/* ===== v29: handover polish — flat buttons, solid nav icons, one-line headline, spending meter, Stage sheet ===== */
+/* no gloss: primary buttons are one flat blue */
+.btn.primary::after{display:none!important}
+html[data-skin] .btn.primary:not(:disabled):not(.is-done),html[data-skin] #next:not(:disabled):not(.is-done),html[data-skin] #lock:not(:disabled):not(.is-done){background:#1d4ff0!important;background-image:none!important}
+html[data-skin] .btn.primary:hover:not(:disabled):not(.is-done){background:#1a45d6!important;transform:none;box-shadow:none!important}
+.btn.primary > svg:last-child{box-shadow:none!important}
+.bar i{background:#1d4ff0!important}
+.chip.ok,.rung .chip.ok,.timer .chip{background-image:none!important}
+.rung .chip.ok{background:#12935f!important}
+.timer .chip{background:#12935f!important}
+/* nav: outline icon when off, solid icon when on, no glass */
+.topbar nav .navbtn svg.on{display:none}
+.topbar nav .navbtn[aria-current] svg:not(.on){display:none}
+.topbar nav .navbtn[aria-current] svg.on{display:block}
+.topbar nav .navbtn[aria-current],.topbar nav .navbtn[aria-current]:hover{background:#1d4ff0!important;background-image:none!important;box-shadow:none!important;--ih:#1d4ff0}
+html[data-skin=desk] .topbar nav .navbtn[aria-current]{--ih:#1d4ff0}
+@media (max-width:640px){
+  .topbar nav .navbtn[aria-current],.topbar nav .navbtn[aria-current]:hover,html[data-skin=desk] .topbar nav .navbtn[aria-current]{background:none!important;color:#1d4ff0!important;--ih:#fff}
+  .topbar nav .navbtn[aria-current] svg.on{width:26px;height:26px}
+  .topbar nav .navbtn[aria-current]::after{display:block!important;content:'';position:absolute;left:50%;bottom:2px;width:5px;height:5px;border-radius:50%;background:#1d4ff0;transform:translateX(-50%)}
+  html[data-skin=desk] .topbar nav .navbtn[aria-current]{color:#6f97ff!important}
+  html[data-skin=desk] .topbar nav .navbtn[aria-current]::after{background:#6f97ff}
+  /* the headline stays on one line */
+  .pass-head ~ h1{font-size:clamp(22px,7.3vw,30px)!important;white-space:nowrap;letter-spacing:-.025em}
+  /* Stage: art stays, the white sheet scrolls inside itself */
+  html[data-skin=stage],html[data-skin=stage] body{overflow:hidden;height:100dvh}
+  html[data-skin=stage] .shell.stage{height:100dvh!important;min-height:0!important;overflow:hidden}
+  html[data-skin=stage] .stage-panel{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:120px!important}
+}
+/* spending meter */
+.spend{margin:4px 0 14px}
+.spend small{display:block;color:var(--muted);font-size:13px;font-weight:600}
+.spend .sp-row{display:flex;align-items:baseline;gap:8px;margin-top:2px;flex-wrap:wrap}
+.spend .sp-row b{font:700 26px/1.15 'Inter Variable',sans-serif;letter-spacing:-.02em}
+.spend .sp-row span{color:var(--muted);font-size:13px}
+.spend .bar{height:8px;margin:10px 0 0;background:#e6eaf6}
+.spend .bar i{transition:width 1s cubic-bezier(.3,.8,.2,1)}
+.spend.mini{padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin:12px 0 0}
+.spend.mini .sp-row b{font-size:17px}
+.spend,.spend small,.spend .sp-row{text-align:left!important;justify-content:flex-start}

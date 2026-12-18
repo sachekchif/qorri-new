@@ -1418,3 +1418,13 @@ html[data-skin=desk] .topbar nav .navbtn[aria-current]{--ih:#1d4ff0}
   html[data-skin=desk] .topbar nav .navbtn{color:#5d667f!important;--ih:#171b27}
   html[data-skin=desk] .topbar nav .navbtn[aria-current]{color:#6f97ff!important}
 }
+
+/* v32: Stage on phones — art, title and logo stay put; the white sheet slides up over them as you scroll */
+@media (max-width:640px){
+  html[data-skin=stage],html[data-skin=stage] body{overflow:visible;height:auto}
+  html[data-skin=stage] .shell.stage{height:auto!important;min-height:100dvh!important;overflow:visible!important;display:block!important;--artH:250px}
+  html[data-skin=stage] .stage-art{position:fixed!important;top:0;left:0;right:0;height:var(--artH);z-index:0}
+  html[data-skin=stage] .stage-panel{position:relative;z-index:2;margin-top:calc(var(--artH) - 30px)!important;min-height:calc(100dvh - var(--artH) + 30px)!important;overflow:visible!important;padding-bottom:120px!important}
+  html[data-skin=stage] .topbar{position:static!important;z-index:auto!important}
+  html[data-skin=stage] .topbar .logo{position:fixed;top:14px;left:18px;z-index:1}
+}
